@@ -1,20 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3.75 38 38" width="512" height="512"
-     fill="none" stroke="#2F2C2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="-3" y="-3.75" width="38" height="38" fill="#FAF6F2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 38 38" width="512" height="512" fill="none">
+  <rect x="-3" y="-3" width="38" height="38" fill="#2A2529"/>
 
-  <path d="M8.5 4.2c2.9 0 7 10.6 7 16.1 0 3.7-3.2 5.7-7 5.7s-7-2-7-5.7c0-5.5 4.1-16.1 7-16.1z" fill="#FFFFFF"/>
-  <rect x="4.6" y="20.6" width="7.8" height="4.6" rx="1.4" fill="#EDF4E9"/>
-  <circle cx="5.8" cy="15" r="1.05" fill="#2F2C2E" stroke="none"/>
-  <circle cx="11.2" cy="15" r="1.05" fill="#2F2C2E" stroke="none"/>
-  <path d="M6.8 17.4q1.7 1.6 3.4 0" stroke-width="1.5"/>
-  <ellipse cx="3.3" cy="16.6" rx="1.6" ry="1" fill="#F3B9C2" stroke="none"/>
-  <ellipse cx="13.7" cy="16.6" rx="1.6" ry="1" fill="#F3B9C2" stroke="none"/>
+  <!-- タコ -->
+  <path d="M16 3.4c5 0 9 4 9 9v1q-2.25 6.6-4.5 0q-2.25 6.6-4.5 0q-2.25 6.6-4.5 0q-2.25 6.6-4.5 0V12.4c0-5 4-9 9-9z"
+        fill="#E4738A"/>
+  <circle cx="12.7" cy="11.6" r="1.5" fill="#2A2529"/>
+  <circle cx="19.3" cy="11.6" r="1.5" fill="#2A2529"/>
 
-  <path d="M23.5 4.2c2.9 0 7 10.6 7 16.1 0 3.7-3.2 5.7-7 5.7s-7-2-7-5.7c0-5.5 4.1-16.1 7-16.1z" fill="#FBF0E5"/>
-  <rect x="19.6" y="20.6" width="7.8" height="4.6" rx="1.4" fill="#EDF4E9"/>
-  <circle cx="20.8" cy="15" r="1.05" fill="#2F2C2E" stroke="none"/>
-  <circle cx="26.2" cy="15" r="1.05" fill="#2F2C2E" stroke="none"/>
-  <path d="M21.8 17.4q1.7 1.6 3.4 0" stroke-width="1.5"/>
-  <ellipse cx="18.3" cy="16.6" rx="1.6" ry="1" fill="#F3B9C2" stroke="none"/>
-  <ellipse cx="28.7" cy="16.6" rx="1.6" ry="1" fill="#F3B9C2" stroke="none"/>
+  <!-- 器 -->
+  <path d="M3.6 18.9h24.8c0 5.6-5.55 9.4-12.4 9.4S3.6 24.5 3.6 18.9z" fill="#F7F2EC"/>
+  <rect x="1.8" y="16.9" width="28.4" height="3.1" rx="1.55" fill="#F7F2EC"/>
 </svg>

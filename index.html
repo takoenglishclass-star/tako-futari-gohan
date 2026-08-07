@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="冷蔵庫にあるものと週予算から、月曜はじまりの一週間の献立と買い物リストをつくります。">
+<meta name="description" content="&#20919;&#34101;&#24235;&#12395;&#12354;&#12427;&#12418;&#12398;&#12392;&#36913;&#20104;&#31639;&#12363;&#12425;&#12289;&#26376;&#26332;&#12399;&#12376;&#12414;&#12426;&#12398;&#19968;&#36913;&#38291;&#12398;&#29486;&#31435;&#12392;&#36023;&#12356;&#29289;&#12522;&#12473;&#12488;&#12434;&#12388;&#12367;&#12426;&#12414;&#12377;&#12290;">
 <meta name="theme-color" content="#FAF6F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#201E21" media="(prefers-color-scheme: dark)">
+<meta name="application-name" content="Tako Dish">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ふたりごはん">
+<meta name="apple-mobile-web-app-title" content="Tako Dish">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>ふたりごはん — 月曜はじまりの一週間献立</title>
+<title>Tako Dish — 月曜はじまりの一週間献立</title>
 </head>
 <body>
 
@@ -39,12 +40,23 @@
   --sumomo-soft:#F9EAED;
   --blush:#F3B9C2;
 
+  /* ロゴマーク。地色は明暗どちらでも同じにして、マークの見え方をぶらさない */
+  --mark-bg:#2A2529;
+  --mark-tako:#E4738A;
+  --mark-dish:#F7F2EC;
+
   --over:#CE5A56;
   --shadow:0 1px 2px rgba(60,45,35,.05), 0 6px 18px -8px rgba(60,45,35,.14);
   --shadow-lift:0 2px 4px rgba(60,45,35,.06), 0 14px 30px -12px rgba(60,45,35,.22);
 
-  --jp:"Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN W4","Zen Maru Gothic","M PLUS Rounded 1c","UD デジタル教科書体 NP-R","Yu Gothic UI","Meiryo",system-ui,sans-serif;
-  --num:ui-monospace,"SF Mono","Cascadia Mono","Consolas","Yu Gothic UI",monospace;
+  /* 丸ゴシックを優先。iPhone/Mac はヒラギノ丸ゴ、この Windows は HG丸ゴシック。
+     どれも無ければ BIZ UD（読みやすさ重視の書体）に落とす。webフォントは読み込まない。 */
+  --jp:"Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN W4","Hiragino Maru Gothic Pro",
+       "HGMaruGothicMPRO","HG丸ｺﾞｼｯｸM-PRO","HG丸ゴシックM-PRO",
+       "Zen Maru Gothic","M PLUS Rounded 1c","Kosugi Maru","Rounded Mplus 1c",
+       "BIZ UDPGothic","BIZ UDGothic","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  --num:"Hiragino Maru Gothic ProN","HGMaruGothicMPRO","BIZ UDPGothic",
+       ui-monospace,"Cascadia Mono","Consolas",monospace;
   --r:16px;
 }
 @media (prefers-color-scheme:dark){
@@ -88,8 +100,8 @@
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);
-  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
-  letter-spacing:.01em}
+  font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;
+  letter-spacing:.035em;font-feature-settings:"palt" 0}
 .wrap{max-width:1120px;margin:0 auto;padding:22px 18px 80px}
 
 /* ---------- icons ---------- */
@@ -99,8 +111,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);
 /* ---------- header ---------- */
 .top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand h1{margin:0;font-size:26px;font-weight:800;letter-spacing:.03em;line-height:1.25;text-wrap:balance}
-.brand p{margin:2px 0 0;font-size:12.5px;color:var(--ink-2);letter-spacing:.05em}
+.brand h1{margin:0;font-size:29px;font-weight:800;letter-spacing:-.005em;line-height:1.1;
+  text-wrap:balance;color:var(--ink);font-family:"Futura","Avenir Next","Segoe UI",var(--jp),sans-serif}
+.brand h1 em{font-style:normal;color:var(--sumomo)}
+.brand p{margin:5px 0 0;font-size:11px;color:var(--ink-3);letter-spacing:.24em}
 .weeknav{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--surface);
   border:1px solid var(--line);border-radius:999px;padding:5px 6px;box-shadow:var(--shadow)}
 .weeknav .range{font-family:var(--num);font-size:13px;padding:0 8px;min-width:132px;text-align:center;
@@ -175,8 +189,22 @@ input:focus-visible,button:focus-visible,select:focus-visible{outline:2.5px soli
   font-variant-numeric:tabular-nums}
 
 /* rhythm grid */
-.rhythm{display:grid;gap:7px}
-.rrow{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center}
+.rhythm{display:grid;gap:9px}
+.rrow{display:grid;grid-template-columns:auto 1fr 1fr;gap:7px 8px;align-items:center}
+.rrow .lv{grid-column:2/4}
+@media(min-width:680px){
+  .rrow{grid-template-columns:auto 1fr 1fr 1.15fr}
+  .rrow .lv{grid-column:auto}
+}
+/* むずかしさ ☆5個 */
+.stars{display:flex;align-items:center;gap:1px;background:var(--surface-2);border-radius:10px;padding:3px 6px}
+.stars button{border:0;background:transparent;cursor:pointer;padding:2px 1px;line-height:1;
+  font-size:17px;color:var(--line-2);font-family:var(--jp);transition:transform .1s ease,color .1s ease}
+.stars button:hover{transform:scale(1.18)}
+.stars button.on{color:var(--anzu)}
+.stars .lab{margin-left:6px;font-size:11px;color:var(--ink-3);white-space:nowrap;letter-spacing:.06em}
+.lvtag{display:inline-block;border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;
+  letter-spacing:.02em;vertical-align:1px;margin-left:6px;background:var(--anzu-soft);color:var(--anzu)}
 .rrow .dw{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;
   font-size:13px;background:var(--surface-2);color:var(--ink-2)}
 .rrow.sat .dw{background:var(--kori-soft);color:var(--kori)}
@@ -347,8 +375,8 @@ footer{margin-top:34px;font-size:11.5px;color:var(--ink-3);text-align:center;lin
     <div class="brand">
       <span class="ic" id="logo"></span>
       <div>
-        <h1>ふたりごはん</h1>
-        <p>月曜はじまりの一週間献立</p>
+        <h1>Tako<em>&nbsp;Dish</em></h1>
+        <p>ONE WEEK OF DINNERS</p>
       </div>
     </div>
     <div class="weeknav">
@@ -456,11 +484,26 @@ footer{margin-top:34px;font-size:11.5px;color:var(--ink-3);text-align:center;lin
 
       <section class="card pad">
         <div class="ph">
+          <span class="ic" id="i-room"></span>
+          <h2>ふたりの部屋</h2>
+        </div>
+        <div class="addrow" style="margin-top:0">
+          <input type="text" id="pin" maxlength="16" placeholder="あいことば（例：1234／おうち）" aria-label="あいことば">
+          <button class="mini" id="sendsetting">設定を送る</button>
+        </div>
+        <p class="hint" id="pinnote"></p>
+      </section>
+
+      <section class="card pad">
+        <div class="ph">
           <span class="ic" id="i-cal"></span>
           <h2>一週間のリズム</h2>
+          <span class="sub">月曜 → 日曜</span>
         </div>
         <div class="rhythm" id="rhythm"></div>
-        <p class="hint">火曜は冷凍食品、木曜は外食を初期設定にしています。気分で変えてください。</p>
+        <p class="hint">平日の昼は冷凍食品（週5回のうち お肉3回・野菜2回）、火曜の夜は冷凍食品、
+          木曜の夜は外食を初期設定にしています。<br>
+          むずかしさは☆5段階。☆1〜2が簡単、☆3が普通、☆4〜5が大変です。</p>
       </section>
 
     </div>
@@ -491,7 +534,7 @@ footer{margin-top:34px;font-size:11.5px;color:var(--ink-3);text-align:center;lin
   <div id="weekwrap"></div>
   <div id="sumwrap"></div>
 
-  <footer>ふたりのための献立メモ。データはこの端末のブラウザだけに保存されます。</footer>
+  <footer>Tako Dish — ふたりのための献立メモ。データはこの端末のブラウザだけに保存されます。</footer>
 </div>
 
 <script>
@@ -508,18 +551,24 @@ const face = (cx,cy,r=1) =>
   <ellipse cx="${cx-6.2}" cy="${cy+1.6}" rx="1.7" ry="1.1" fill="var(--blush)" stroke="none"/>
   <ellipse cx="${cx+6.2}" cy="${cy+1.6}" rx="1.7" ry="1.1" fill="var(--blush)" stroke="none"/>`;
 
+/* このアプリの顔。タコさんとウサギさん。
+   どちらも viewBox 0 0 32 32 いっぱいに描いてあるので、
+   ロゴでは縮めて2匹ならべている。 */
+/* ロゴマーク：どんぶりに入ったタコ。線を使わず面だけで組んで、
+   小さくしても形が濁らないようにしている。 */
+const MARK = `
+  <path d="M16 3.4c5 0 9 4 9 9v1q-2.25 6.6-4.5 0q-2.25 6.6-4.5 0q-2.25 6.6-4.5 0q-2.25 6.6-4.5 0V12.4c0-5 4-9 9-9z"
+        fill="var(--mark-tako)"/>
+  <circle cx="12.7" cy="11.6" r="1.5" fill="var(--mark-bg)"/>
+  <circle cx="19.3" cy="11.6" r="1.5" fill="var(--mark-bg)"/>
+  <path d="M3.6 18.9h24.8c0 5.6-5.55 9.4-12.4 9.4S3.6 24.5 3.6 18.9z" fill="var(--mark-dish)"/>
+  <rect x="1.8" y="16.9" width="28.4" height="3.1" rx="1.55" fill="var(--mark-dish)"/>`;
+
 const ICONS = {
-  logo: (()=>{
-    const onigiri=(cx,tint)=>`
-      <path d="M${cx} 4.2c2.9 0 7 10.6 7 16.1 0 3.7-3.2 5.7-7 5.7s-7-2-7-5.7c0-5.5 4.1-16.1 7-16.1z" fill="${tint}"/>
-      <rect x="${cx-3.9}" y="20.6" width="7.8" height="4.6" rx="1.4" fill="var(--matcha-soft)"/>
-      <circle cx="${cx-2.7}" cy="15" r="1.05" fill="currentColor" stroke="none"/>
-      <circle cx="${cx+2.7}" cy="15" r="1.05" fill="currentColor" stroke="none"/>
-      <path d="M${cx-1.7} 17.4q1.7 1.6 3.4 0" stroke-width="1.5"/>
-      <ellipse cx="${cx-5.2}" cy="16.6" rx="1.6" ry="1" fill="var(--blush)" stroke="none"/>
-      <ellipse cx="${cx+5.2}" cy="16.6" rx="1.6" ry="1" fill="var(--blush)" stroke="none"/>`;
-    return S(onigiri(8.5,"var(--surface-2)")+onigiri(23.5,"var(--anzu-soft)"), 46);
-  })(),
+  /* ヘッダーのロゴは濃い地色のバッジにする。アプリのアイコンと同じ絵 */
+  logo: `<svg width="52" height="52" viewBox="-3 -3 38 38" fill="none" aria-hidden="true">
+      <rect x="-3" y="-3" width="38" height="38" rx="10" fill="var(--mark-bg)"/>${MARK}</svg>`,
+  mark: `<svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">${MARK}</svg>`,
 
   fridge: S(`<rect x="7" y="3.5" width="18" height="25" rx="4.5" fill="var(--matcha-soft)"/>
     <path d="M7 13h18"/><path d="M11 8v2.6"/><path d="M11 16.5v2.8"/>${face(16,21.5)}`, 24),
@@ -582,6 +631,11 @@ const ICONS = {
   send: S(`<path d="M4 6.5 28 16 4 25.5l4.6-9.5z" fill="var(--matcha-soft)"/>
     <path d="M8.6 16H28"/>`, 19),
 
+  room: S(`<path d="M16 3.5 29 13v13.5a2.5 2.5 0 0 1-2.5 2.5h-21A2.5 2.5 0 0 1 3 26.5V13z" fill="var(--sumomo-soft)"/>
+    <circle cx="12" cy="18" r="2.6"/><circle cx="20" cy="18" r="2.6"/>
+    <path d="M7.5 26.5c.6-2.7 2.3-4.1 4.5-4.1s3.9 1.4 4.5 4.1"/>
+    <path d="M15.5 26.5c.6-2.7 2.3-4.1 4.5-4.1s3.9 1.4 4.5 4.1"/>`, 24),
+
   inbox: S(`<path d="M3.5 17.5h6l1.6 3.4h9.8l1.6-3.4h6v7.5a3 3 0 0 1-3 3h-19a3 3 0 0 1-3-3z" fill="var(--sumomo-soft)"/>
     <path d="M3.5 17.5 7.4 6.2a3 3 0 0 1 2.8-2h11.6a3 3 0 0 1 2.8 2l3.9 11.3"/>
     <path d="M16 8.2v6.4"/><path d="M12.7 11.4 16 14.7l3.3-3.3"/>`, 24),
@@ -599,6 +653,7 @@ document.getElementById("i-note").innerHTML = ICONS.note;
 document.getElementById("i-send").innerHTML = ICONS.send;
 document.getElementById("i-send2").innerHTML = ICONS.send;
 document.getElementById("i-inbox").innerHTML = ICONS.inbox;
+document.getElementById("i-room").innerHTML = ICONS.room;
 
 /* ============================ レシピ ============================ */
 /* c = ふたり分の材料費めやす(円) / t = 調理時間(分) / p = 主なたんぱく源 / g = ジャンル
@@ -685,7 +740,164 @@ const MAIN = [
 
 {n:"鶏だんご鍋",g:"和",p:"鶏",t:30,c:540,k:["夜"],ing:["鶏ひき肉 300g","白菜 1/4個","えのき 1袋","豆腐 1丁","長ねぎ 1本"],sea:["顆粒だし","醤油","しょうが","ポン酢"]},
 {n:"キムチ鍋",g:"韓",p:"豚",t:25,c:590,k:["夜"],ing:["豚バラ薄切り 250g","キムチ 250g","豆腐 1丁","にら 1束","もやし 1袋"],sea:["味噌","鶏がらスープの素","ごま油","にんにく"]},
-{n:"トマト鍋",g:"洋",p:"鶏",t:30,c:600,k:["夜"],ing:["鶏もも肉 250g","トマト缶 1缶","キャベツ 1/4個","ウインナー 4本","しめじ 1パック"],sea:["コンソメ","にんにく","粉チーズ","塩"]}
+{n:"トマト鍋",g:"洋",p:"鶏",t:30,c:600,k:["夜"],ing:["鶏もも肉 250g","トマト缶 1缶","キャベツ 1/4個","ウインナー 4本","しめじ 1パック"],sea:["コンソメ","にんにく","粉チーズ","塩"]},
+
+{n:"鶏むねのレンジ蒸し ねぎだれ",g:"中",p:"鶏",t:15,c:390,k:["夜","昼"],ing:["鶏むね肉 300g","長ねぎ 1本","豆苗 1袋"],sea:["ごま油","醤油","酢","鶏がらスープの素"]},
+{n:"鶏もも肉の照り焼き",g:"和",p:"鶏",t:20,c:450,k:["夜"],ing:["鶏もも肉 350g","キャベツ 1/6個","ミニトマト 1/2パック"],sea:["醤油","みりん","砂糖","酒"]},
+{n:"鶏むねのピカタ",g:"洋",p:"鶏",t:20,c:400,k:["夜"],ing:["鶏むね肉 300g","卵 2個","粉チーズ 30g","ベビーリーフ 1袋"],sea:["小麦粉","塩","こしょう","オリーブオイル"]},
+{n:"鶏と長いもの甘辛炒め",g:"和",p:"鶏",t:20,c:470,k:["夜"],ing:["鶏もも肉 250g","長いも 200g","青ねぎ 少々"],sea:["醤油","みりん","片栗粉"]},
+{n:"鶏むねとブロッコリーの中華炒め",g:"中",p:"鶏",t:18,c:430,k:["夜","昼"],ing:["鶏むね肉 300g","ブロッコリー 1株","にんじん 1/3本"],sea:["オイスターソース","鶏がらスープの素","片栗粉"]},
+{n:"鶏のみぞれ煮",g:"和",p:"鶏",t:25,c:450,k:["夜"],ing:["鶏もも肉 300g","大根 1/3本","青ねぎ 少々"],sea:["めんつゆ","みりん","片栗粉"]},
+{n:"鶏と根菜の筑前煮",g:"和",p:"鶏",t:45,c:520,k:["夜"],hv:1,ing:["鶏もも肉 250g","ごぼう 1本","にんじん 1本","れんこん 150g","こんにゃく 1枚","干ししいたけ 4枚"],sea:["醤油","みりん","砂糖","顆粒だし"]},
+{n:"鶏むねのから揚げ 塩レモン",g:"和",p:"鶏",t:35,c:480,k:["夜"],hv:1,ing:["鶏むね肉 400g","レモン 1個","レタス 1/4個"],sea:["塩","にんにく","片栗粉","揚げ油"]},
+{n:"ヤンニョムチキン",g:"韓",p:"鶏",t:35,c:560,k:["夜"],hv:1,ing:["鶏もも肉 400g","白ごま 少々","サニーレタス 1/2個"],sea:["コチュジャン","ケチャップ","はちみつ","にんにく","片栗粉","揚げ油"]},
+{n:"鶏むねとなすの南蛮漬け",g:"和",p:"鶏",t:30,c:460,k:["夜"],ing:["鶏むね肉 300g","なす 2本","玉ねぎ 1/2個","パプリカ 1個"],sea:["酢","醤油","砂糖","片栗粉"]},
+
+{n:"豚バラともやしの重ね蒸し",g:"和",p:"豚",t:15,c:380,k:["夜","昼"],ing:["豚バラ薄切り 250g","もやし 2袋","にら 1/2束"],sea:["ポン酢","ごま油","鶏がらスープの素"]},
+{n:"豚こまとなすのみそ炒め",g:"和",p:"豚",t:20,c:420,k:["夜","昼"],ing:["豚こま切れ 250g","なす 3本","ピーマン 2個"],sea:["味噌","みりん","砂糖","しょうが"]},
+{n:"豚肉とキャベツのポン酢炒め",g:"和",p:"豚",t:15,c:380,k:["夜","昼"],ing:["豚こま切れ 250g","キャベツ 1/3個","にんじん 1/3本"],sea:["ポン酢","ごま油","こしょう"]},
+{n:"豚バラとじゃがいものコンソメ煮",g:"洋",p:"豚",t:30,c:460,k:["夜"],ing:["豚バラ薄切り 200g","じゃがいも 3個","玉ねぎ 1個","いんげん 1袋"],sea:["コンソメ","塩","こしょう","バター"]},
+{n:"豚しゃぶサラダ",g:"和",p:"豚",t:20,c:480,k:["夜","昼"],ing:["豚ロース薄切り 250g","水菜 1袋","トマト 1個","玉ねぎ 1/2個"],sea:["ごまだれ","ポン酢","ごま油"]},
+{n:"酢豚",g:"中",p:"豚",t:35,c:620,k:["夜"],hv:1,ing:["豚こま切れ 300g","ピーマン 2個","にんじん 1/2本","玉ねぎ 1個","パプリカ 1個"],sea:["酢","ケチャップ","砂糖","醤油","片栗粉","揚げ油"]},
+{n:"豚バラ白菜のとろとろ煮",g:"中",p:"豚",t:25,c:470,k:["夜"],ing:["豚バラ薄切り 250g","白菜 1/4個","しょうが 1かけ"],sea:["鶏がらスープの素","醤油","ごま油","片栗粉"]},
+{n:"豚キムチ豆腐",g:"韓",p:"豚",t:18,c:430,k:["夜","昼"],ing:["豚こま切れ 200g","キムチ 200g","木綿豆腐 1丁","青ねぎ 少々"],sea:["ごま油","醤油"]},
+{n:"やわらか豚の角煮",g:"和",p:"豚",t:90,c:680,k:["夜"],hv:1,ing:["豚バラブロック 500g","ゆで卵 4個","長ねぎ 1本","しょうが 1かけ"],sea:["醤油","みりん","砂糖","酒"]},
+{n:"豚肉のねぎ塩だれ丼",g:"和",p:"豚",t:20,c:470,k:["夜","昼"],ing:["豚こま切れ 250g","長ねぎ 2本","レモン 1/2個","ご飯 2膳分"],sea:["ごま油","鶏がらスープの素","塩","こしょう"]},
+
+{n:"和風おろしハンバーグ",g:"和",p:"ひき",t:40,c:600,k:["夜"],hv:1,ing:["合いびき肉 300g","玉ねぎ 1個","卵 1個","大根 1/3本","青じそ 5枚","パン粉 1/2袋"],sea:["醤油","みりん","ポン酢"]},
+{n:"そぼろと厚揚げのうま煮",g:"和",p:"ひき",t:20,c:390,k:["夜","昼"],ing:["鶏ひき肉 200g","厚揚げ 2枚","絹さや 少々"],sea:["醤油","みりん","砂糖","片栗粉","しょうが"]},
+{n:"担々豆腐",g:"中",p:"ひき",t:20,c:440,k:["夜","昼"],ing:["豚ひき肉 200g","絹豆腐 1丁","チンゲン菜 2株","長ねぎ 1/2本"],sea:["練りごま","豆板醤","鶏がらスープの素","醤油"]},
+{n:"ミートボールのトマト煮",g:"洋",p:"ひき",t:35,c:520,k:["夜"],hv:1,ing:["合いびき肉 300g","玉ねぎ 1個","トマト缶 1缶","パン粉 少々","粉チーズ 30g"],sea:["コンソメ","にんにく","塩","オリーブオイル"]},
+{n:"れんこんのはさみ焼き",g:"和",p:"ひき",t:30,c:470,k:["夜"],ing:["豚ひき肉 200g","れんこん 300g","青ねぎ 少々"],sea:["醤油","みりん","片栗粉","しょうが"]},
+{n:"そぼろキャベツの卵とじ",g:"和",p:"ひき",t:18,c:380,k:["夜","昼"],ing:["鶏ひき肉 200g","キャベツ 1/3個","卵 3個"],sea:["めんつゆ","みりん","顆粒だし"]},
+{n:"ガパオライス",g:"エス",p:"ひき",t:22,c:490,k:["夜","昼"],ing:["鶏ひき肉 250g","パプリカ 1個","玉ねぎ 1/2個","卵 2個","バジル 1パック","ご飯 2膳分"],sea:["ナンプラー","オイスターソース","にんにく","唐辛子"]},
+{n:"メンチカツ",g:"洋",p:"ひき",t:45,c:590,k:["夜"],hv:1,ing:["合いびき肉 300g","玉ねぎ 1個","卵 1個","キャベツ 1/4個","パン粉 1袋"],sea:["小麦粉","塩","こしょう","揚げ油","ソース"]},
+
+{n:"牛肉とごぼうのしぐれ煮",g:"和",p:"牛",t:30,c:640,k:["夜"],ing:["牛切り落とし 250g","ごぼう 1本","しょうが 1かけ"],sea:["醤油","みりん","砂糖","酒"]},
+{n:"牛肉とアスパラのオイスター炒め",g:"中",p:"牛",t:20,c:680,k:["夜"],ing:["牛切り落とし 250g","アスパラ 1束","パプリカ 1個"],sea:["オイスターソース","醤油","片栗粉","にんにく"]},
+{n:"ビーフストロガノフ",g:"洋",p:"牛",t:40,c:760,k:["夜"],hv:1,ing:["牛切り落とし 250g","玉ねぎ 2個","マッシュルーム 1パック","生クリーム 100ml","ご飯 2膳分"],sea:["デミグラスソース","バター","塩","こしょう"]},
+{n:"牛肉のたたき風サラダ",g:"和",p:"牛",t:25,c:820,k:["夜"],ing:["牛もも塊肉 300g","水菜 1袋","玉ねぎ 1/2個","大葉 5枚"],sea:["ポン酢","にんにく","ごま油"]},
+
+{n:"鮭のホイル味噌バター",g:"和",p:"魚",t:25,c:560,k:["夜"],ing:["生鮭 2切れ","玉ねぎ 1/2個","しめじ 1パック","にんじん 1/3本"],sea:["味噌","バター","みりん","酒"]},
+{n:"ぶり大根",g:"和",p:"魚",t:45,c:620,k:["夜"],hv:1,ing:["ぶり 2切れ","大根 1/2本","しょうが 1かけ"],sea:["醤油","みりん","砂糖","酒"]},
+{n:"かじきのバター醤油ソテー",g:"洋",p:"魚",t:18,c:520,k:["夜"],ing:["めかじき 2切れ","しめじ 1パック","ほうれん草 1/2袋"],sea:["バター","醤油","小麦粉","こしょう"]},
+{n:"えびとブロッコリーの塩炒め",g:"中",p:"魚",t:18,c:620,k:["夜","昼"],ing:["むきえび 250g","ブロッコリー 1株","にんにく 2片"],sea:["鶏がらスープの素","塩","ごま油","片栗粉"]},
+{n:"いかと大根の煮物",g:"和",p:"魚",t:35,c:520,k:["夜"],ing:["いか 2はい","大根 1/2本","しょうが 1かけ"],sea:["醤油","みりん","砂糖","酒"]},
+{n:"たらのチリソース",g:"中",p:"魚",t:25,c:520,k:["夜"],ing:["たら 2切れ","長ねぎ 1本","卵 1個"],sea:["ケチャップ","豆板醤","片栗粉","鶏がらスープの素"]},
+{n:"あじの南蛮漬け",g:"和",p:"魚",t:35,c:520,k:["夜"],hv:1,ing:["あじ 4尾","玉ねぎ 1個","にんじん 1/2本","パプリカ 1個"],sea:["酢","醤油","砂糖","片栗粉","揚げ油"]},
+{n:"鮭とほうれん草のクリーム煮",g:"洋",p:"魚",t:25,c:620,k:["夜"],ing:["生鮭 2切れ","ほうれん草 1袋","玉ねぎ 1/2個","牛乳 300ml"],sea:["バター","小麦粉","コンソメ","塩"]},
+{n:"さばのカレー竜田揚げ",g:"和",p:"魚",t:30,c:480,k:["夜"],hv:1,ing:["さば 2切れ","レモン 1/2個","キャベツ 1/6個"],sea:["カレー粉","醤油","片栗粉","揚げ油"]},
+{n:"ほたてとアスパラのバター焼き",g:"洋",p:"魚",t:15,c:720,k:["夜"],ing:["ほたて 8個","アスパラ 1束","にんにく 1片"],sea:["バター","醤油","塩","こしょう"]},
+{n:"かつおのたたき 薬味たっぷり",g:"和",p:"魚",t:12,c:680,k:["夜","昼"],ing:["かつおたたき 1さく","玉ねぎ 1/2個","大葉 5枚","みょうが 2個","青ねぎ 少々"],sea:["ポン酢","にんにく","しょうが"]},
+{n:"ちくわと厚揚げの甘辛炒め",g:"和",p:"魚",t:15,c:300,k:["夜","昼"],ing:["ちくわ 4本","厚揚げ 1枚","ピーマン 3個"],sea:["醤油","みりん","砂糖","ごま油"]},
+
+{n:"にら玉",g:"中",p:"卵",t:12,c:280,k:["夜","昼"],ing:["卵 4個","にら 1束"],sea:["鶏がらスープの素","ごま油","塩","こしょう"]},
+{n:"厚揚げの甘辛そぼろあん",g:"和",p:"豆",t:20,c:360,k:["夜","昼"],ing:["厚揚げ 2枚","鶏ひき肉 150g","青ねぎ 少々"],sea:["醤油","みりん","片栗粉","しょうが"]},
+{n:"豆腐と卵のふわふわ炒め",g:"中",p:"豆",t:15,c:320,k:["夜","昼"],ing:["木綿豆腐 1丁","卵 3個","長ねぎ 1本","かにかま 1パック"],sea:["鶏がらスープの素","ごま油","塩"]},
+{n:"納豆と豚こまの卵とじ丼",g:"和",p:"卵",t:15,c:360,k:["夜","昼"],ing:["納豆 2パック","豚こま切れ 150g","卵 3個","青ねぎ 少々","ご飯 2膳分"],sea:["めんつゆ","醤油"]},
+{n:"スパニッシュオムレツ",g:"洋",p:"卵",t:25,c:400,k:["夜","昼"],ing:["卵 5個","じゃがいも 2個","玉ねぎ 1個","ベーコン 60g"],sea:["オリーブオイル","塩","こしょう"]},
+{n:"揚げ出し豆腐",g:"和",p:"豆",t:25,c:340,k:["夜"],ing:["木綿豆腐 2丁","大根 1/4本","青ねぎ 少々"],sea:["めんつゆ","片栗粉","揚げ油","しょうが"]},
+{n:"高野豆腐の含め煮",g:"和",p:"豆",t:25,c:300,k:["夜"],ing:["高野豆腐 6枚","にんじん 1/2本","絹さや 少々","干ししいたけ 4枚"],sea:["醤油","みりん","砂糖","顆粒だし"]},
+
+{n:"きのこたっぷりホイル焼き",g:"和",p:"野菜",t:20,c:380,k:["夜"],ing:["しめじ 1パック","えのき 1袋","まいたけ 1パック","ベーコン 80g"],sea:["醤油","バター","塩","こしょう"]},
+{n:"ミネストローネ",g:"洋",p:"野菜",t:30,c:420,k:["夜","昼"],ing:["トマト缶 1缶","玉ねぎ 1個","にんじん 1本","じゃがいも 2個","ベーコン 80g","マカロニ 60g"],sea:["コンソメ","にんにく","塩","オリーブオイル"]},
+{n:"白菜と豚こまのくたくた煮",g:"和",p:"野菜",t:25,c:400,k:["夜"],ing:["白菜 1/4個","豚こま切れ 150g","油揚げ 1枚"],sea:["めんつゆ","顆粒だし","しょうが"]},
+
+{n:"和風きのこパスタ",g:"和",p:"麺",t:18,c:380,k:["昼","夜"],ing:["スパゲッティ 200g","しめじ 1パック","まいたけ 1パック","ベーコン 60g","大葉 5枚"],sea:["醤油","バター","にんにく"]},
+{n:"ジェノベーゼ",g:"洋",p:"麺",t:15,c:420,k:["昼"],ing:["スパゲッティ 200g","バジルソース 1瓶","ミニトマト 1/2パック","粉チーズ 20g"],sea:["オリーブオイル","にんにく","塩"]},
+{n:"担々麺",g:"中",p:"麺",t:25,c:520,k:["昼","夜"],ing:["中華麺 2玉","豚ひき肉 200g","チンゲン菜 2株","長ねぎ 1/2本"],sea:["練りごま","豆板醤","鶏がらスープの素","醤油"]},
+{n:"油そば",g:"中",p:"麺",t:15,c:380,k:["昼"],ing:["中華麺 2玉","焼き豚 100g","メンマ 1袋","卵 2個","青ねぎ 少々"],sea:["醤油","ごま油","オイスターソース","酢"]},
+{n:"ぶっかけそば",g:"和",p:"麺",t:12,c:340,k:["昼"],ing:["そば 2束","大根 1/4本","青ねぎ 少々","温泉卵 2個"],sea:["めんつゆ","わさび"]},
+{n:"焼きビーフン",g:"中",p:"麺",t:20,c:400,k:["昼","夜"],ing:["ビーフン 200g","豚こま切れ 150g","キャベツ 1/4個","にんじん 1/3本","もやし 1袋"],sea:["鶏がらスープの素","醤油","ごま油"]},
+{n:"きつねうどん",g:"和",p:"麺",t:15,c:300,k:["昼"],ing:["ゆでうどん 2玉","油揚げ 2枚","青ねぎ 少々","かまぼこ 1本"],sea:["めんつゆ","砂糖","醤油"]},
+{n:"タコライス風パスタ",g:"エス",p:"麺",t:20,c:460,k:["昼","夜"],ing:["スパゲッティ 200g","合いびき肉 200g","トマト 1個","レタス 1/4個","ピザ用チーズ 60g"],sea:["ケチャップ","チリパウダー","にんにく"]},
+{n:"チヂミ",g:"韓",p:"粉",t:25,c:400,k:["昼","夜"],ing:["小麦粉 150g","にら 1束","にんじん 1/3本","むきえび 100g","卵 1個"],sea:["ごま油","醤油","酢","コチュジャン"]},
+
+{n:"ロコモコ丼",g:"洋",p:"ひき",t:30,c:560,k:["夜","昼"],ing:["合いびき肉 300g","玉ねぎ 1個","卵 2個","レタス 1/4個","トマト 1個","ご飯 2膳分"],sea:["ケチャップ","ソース","塩","こしょう"]},
+{n:"三色そぼろ丼",g:"和",p:"鶏",t:22,c:420,k:["夜","昼"],ing:["鶏ひき肉 250g","卵 3個","ほうれん草 1袋","ご飯 2膳分"],sea:["醤油","みりん","砂糖","しょうが"]},
+{n:"焼き鳥丼",g:"和",p:"鶏",t:20,c:460,k:["夜","昼"],ing:["鶏もも肉 300g","長ねぎ 2本","ご飯 2膳分"],sea:["醤油","みりん","砂糖","酒"]},
+{n:"ねぎとろ丼",g:"和",p:"魚",t:10,c:700,k:["昼","夜"],ing:["ねぎとろ 200g","青ねぎ 少々","きざみのり 少々","ご飯 2膳分"],sea:["醤油","わさび"]},
+{n:"ソースカツ丼",g:"和",p:"豚",t:35,c:640,k:["夜"],hv:1,ing:["豚ロース厚切り 2枚","卵 1個","キャベツ 1/4個","パン粉 1袋","ご飯 2膳分"],sea:["ソース","小麦粉","揚げ油"]},
+{n:"石焼き風ビビンバ",g:"韓",p:"牛",t:30,c:620,k:["夜"],ing:["牛切り落とし 200g","もやし 1袋","ほうれん草 1袋","にんじん 1/2本","卵 2個","ご飯 2膳分"],sea:["コチュジャン","ごま油","醤油","にんにく"]},
+
+{n:"寄せ鍋",g:"和",p:"魚",t:30,c:680,k:["夜"],ing:["たら 2切れ","鶏もも肉 200g","白菜 1/4個","春菊 1袋","豆腐 1丁","えのき 1袋"],sea:["顆粒だし","醤油","ポン酢"]},
+{n:"豆乳鍋",g:"和",p:"豚",t:25,c:600,k:["夜"],ing:["豚バラ薄切り 250g","豆乳 500ml","白菜 1/4個","しめじ 1パック","豆腐 1丁"],sea:["鶏がらスープの素","味噌","ごま油"]},
+{n:"水炊き",g:"和",p:"鶏",t:40,c:620,k:["夜"],hv:1,ing:["鶏もも肉 400g","白菜 1/4個","長ねぎ 2本","豆腐 1丁","春菊 1袋"],sea:["顆粒だし","ポン酢","しょうが"]},
+
+{n:"ささみの梅しそ巻き",g:"和",p:"鶏",t:20,c:420,k:["夜","昼"],ing:["鶏ささみ 6本","大葉 6枚","梅干し 3個"],sea:["片栗粉","醤油","みりん"]},
+{n:"鶏むねのマヨポン炒め",g:"和",p:"鶏",t:15,c:380,k:["夜","昼"],ing:["鶏むね肉 300g","キャベツ 1/4個","えのき 1袋"],sea:["マヨネーズ","ポン酢","片栗粉"]},
+{n:"鶏肉のトマト煮込み",g:"洋",p:"鶏",t:35,c:560,k:["夜"],hv:1,ing:["鶏もも肉 350g","トマト缶 1缶","玉ねぎ 1個","ズッキーニ 1本","にんにく 2片"],sea:["コンソメ","オリーブオイル","塩","こしょう"]},
+{n:"鶏とキャベツの塩レモン蒸し",g:"洋",p:"鶏",t:20,c:430,k:["夜","昼"],ing:["鶏もも肉 300g","キャベツ 1/3個","レモン 1個"],sea:["塩","オリーブオイル","にんにく","こしょう"]},
+{n:"照り焼きチキンサンド",g:"洋",p:"鶏",t:18,c:460,k:["昼"],ing:["鶏もも肉 250g","食パン 4枚","レタス 1/4個","トマト 1個"],sea:["醤油","みりん","マヨネーズ"]},
+{n:"鶏の甘酢あん",g:"中",p:"鶏",t:25,c:470,k:["夜"],ing:["鶏もも肉 300g","玉ねぎ 1個","ピーマン 2個","にんじん 1/3本"],sea:["酢","砂糖","ケチャップ","片栗粉"]},
+{n:"手羽先の甘辛焼き",g:"和",p:"鶏",t:35,c:480,k:["夜"],hv:1,ing:["手羽先 10本","白ごま 少々","キャベツ 1/6個"],sea:["醤油","みりん","砂糖","にんにく"]},
+{n:"鶏むねのフライパン蒸し 香味ソース",g:"中",p:"鶏",t:22,c:410,k:["夜"],ing:["鶏むね肉 300g","もやし 1袋","長ねぎ 1本","にんじん 1/3本"],sea:["ごま油","醤油","酢","しょうが"]},
+
+{n:"豚こまとピーマンの細切り炒め",g:"中",p:"豚",t:15,c:400,k:["夜","昼"],ing:["豚こま切れ 250g","ピーマン 4個","たけのこ水煮 1袋"],sea:["オイスターソース","醤油","片栗粉"]},
+{n:"豚バラとキャベツのにんにく醤油",g:"和",p:"豚",t:15,c:420,k:["夜","昼"],ing:["豚バラ薄切り 250g","キャベツ 1/3個","にんにく 2片"],sea:["醤油","みりん","こしょう"]},
+{n:"豚こまと厚揚げのオイスター炒め",g:"中",p:"豚",t:18,c:400,k:["夜","昼"],ing:["豚こま切れ 200g","厚揚げ 2枚","チンゲン菜 2株"],sea:["オイスターソース","醤油","片栗粉"]},
+{n:"豚ヒレのソテー きのこソース",g:"洋",p:"豚",t:25,c:580,k:["夜"],ing:["豚ヒレ肉 300g","しめじ 1パック","マッシュルーム 1パック","ベビーリーフ 1袋"],sea:["バター","醤油","小麦粉","白ワイン"]},
+{n:"豚肉と白菜の中華煮",g:"中",p:"豚",t:25,c:450,k:["夜"],ing:["豚こま切れ 250g","白菜 1/4個","にんじん 1/3本","きくらげ 少々"],sea:["鶏がらスープの素","オイスターソース","片栗粉"]},
+{n:"塩豚と大根の煮込み",g:"和",p:"豚",t:50,c:560,k:["夜"],hv:1,ing:["豚バラブロック 400g","大根 1/2本","ゆで卵 2個","青ねぎ 少々"],sea:["塩","酒","しょうが","こしょう"]},
+{n:"豚バラとニラのスタミナ炒め",g:"韓",p:"豚",t:15,c:420,k:["夜","昼"],ing:["豚バラ薄切り 250g","にら 1束","もやし 1袋"],sea:["コチュジャン","醤油","にんにく","ごま油"]},
+{n:"ポークチャップ",g:"洋",p:"豚",t:22,c:520,k:["夜"],ing:["豚ロース薄切り 300g","玉ねぎ 1個","マッシュルーム 1パック"],sea:["ケチャップ","ウスターソース","バター","小麦粉"]},
+
+{n:"豆腐入りつくね",g:"和",p:"ひき",t:30,c:440,k:["夜"],ing:["鶏ひき肉 250g","木綿豆腐 1/2丁","長ねぎ 1本","卵黄 2個"],sea:["醤油","みりん","砂糖","片栗粉"]},
+{n:"ドライカレー",g:"エス",p:"ひき",t:25,c:470,k:["夜","昼"],ing:["合いびき肉 250g","玉ねぎ 1個","にんじん 1/2本","ピーマン 2個","ご飯 2膳分"],sea:["カレー粉","ケチャップ","ウスターソース","にんにく"]},
+{n:"白菜と鶏そぼろのあんかけ",g:"和",p:"ひき",t:22,c:400,k:["夜"],ing:["鶏ひき肉 200g","白菜 1/4個","にんじん 1/3本"],sea:["醤油","みりん","片栗粉","顆粒だし"]},
+{n:"ミートローフ",g:"洋",p:"ひき",t:55,c:620,k:["夜"],hv:1,ing:["合いびき肉 400g","玉ねぎ 1個","卵 2個","にんじん 1/2本","パン粉 1/2袋","ブロッコリー 1/2株"],sea:["ケチャップ","ソース","塩","こしょう"]},
+{n:"厚揚げの麻婆あん",g:"中",p:"ひき",t:20,c:400,k:["夜","昼"],ing:["豚ひき肉 200g","厚揚げ 2枚","長ねぎ 1本"],sea:["豆板醤","甜麺醤","鶏がらスープの素","片栗粉"]},
+{n:"そぼろとなすの丼",g:"和",p:"ひき",t:20,c:420,k:["夜","昼"],ing:["豚ひき肉 200g","なす 3本","青ねぎ 少々","ご飯 2膳分"],sea:["醤油","みりん","砂糖","しょうが"]},
+{n:"エスニックそぼろレタス包み",g:"エス",p:"ひき",t:20,c:480,k:["夜","昼"],ing:["鶏ひき肉 250g","サニーレタス 1個","パクチー 1束","玉ねぎ 1/2個"],sea:["ナンプラー","レモン汁","唐辛子","にんにく"]},
+
+{n:"牛肉と玉ねぎの甘辛煮",g:"和",p:"牛",t:20,c:620,k:["夜","昼"],ing:["牛切り落とし 250g","玉ねぎ 2個","青ねぎ 少々"],sea:["醤油","みりん","砂糖","顆粒だし"]},
+{n:"牛肉と豆腐のチゲ",g:"韓",p:"牛",t:25,c:660,k:["夜"],ing:["牛切り落とし 200g","絹豆腐 1丁","キムチ 150g","にら 1/2束","卵 2個"],sea:["コチュジャン","味噌","鶏がらスープの素","にんにく"]},
+{n:"ローストビーフ",g:"洋",p:"牛",t:50,c:980,k:["夜"],hv:1,ing:["牛もも塊肉 400g","玉ねぎ 1個","ベビーリーフ 1袋"],sea:["醤油","みりん","にんにく","塩","こしょう"]},
+{n:"牛肉ときのこのバター醤油",g:"和",p:"牛",t:18,c:700,k:["夜"],ing:["牛切り落とし 250g","しめじ 1パック","まいたけ 1パック","青ねぎ 少々"],sea:["バター","醤油","こしょう"]},
+
+{n:"さわらの西京焼き",g:"和",p:"魚",t:20,c:560,k:["夜"],ing:["さわら 2切れ","大根 1/4本","青ねぎ 少々"],sea:["味噌","みりん","酒","砂糖"]},
+{n:"鮭のマヨパン粉焼き",g:"洋",p:"魚",t:22,c:540,k:["夜"],ing:["生鮭 2切れ","ブロッコリー 1/2株","ミニトマト 1/2パック","パン粉 少々"],sea:["マヨネーズ","粉チーズ","塩","こしょう"]},
+{n:"たいのカルパッチョ",g:"洋",p:"魚",t:12,c:720,k:["夜","昼"],ing:["たい刺身 200g","ベビーリーフ 1袋","ミニトマト 1/2パック","レモン 1個"],sea:["オリーブオイル","塩","こしょう"]},
+{n:"いわしの蒲焼き",g:"和",p:"魚",t:25,c:400,k:["夜"],ing:["いわし 4尾","青ねぎ 少々","ご飯 2膳分"],sea:["醤油","みりん","砂糖","片栗粉"]},
+{n:"えびとアボカドのサラダ",g:"洋",p:"魚",t:15,c:640,k:["夜","昼"],ing:["むきえび 200g","アボカド 1個","レタス 1/4個","ミニトマト 1/2パック"],sea:["マヨネーズ","レモン汁","塩"]},
+{n:"あさりの酒蒸し",g:"和",p:"魚",t:15,c:520,k:["夜"],ing:["あさり 400g","にんにく 2片","青ねぎ 少々"],sea:["酒","バター","醤油"]},
+{n:"ぶりの照り焼き丼",g:"和",p:"魚",t:20,c:600,k:["夜","昼"],ing:["ぶり 2切れ","青ねぎ 少々","大葉 5枚","ご飯 2膳分"],sea:["醤油","みりん","砂糖","酒"]},
+{n:"白身魚のフライ",g:"洋",p:"魚",t:35,c:520,k:["夜"],hv:1,ing:["白身魚 2切れ","卵 1個","キャベツ 1/4個","パン粉 1袋","レモン 1/2個"],sea:["小麦粉","揚げ油","タルタルソース"]},
+{n:"さばの塩焼き 大根おろし添え",g:"和",p:"魚",t:18,c:420,k:["夜"],ing:["さば 2切れ","大根 1/3本","すだち 1個"],sea:["塩","醤油"]},
+{n:"いかのバター醤油炒め",g:"和",p:"魚",t:15,c:520,k:["夜","昼"],ing:["いか 2はい","アスパラ 1束","にんにく 1片"],sea:["バター","醤油","こしょう"]},
+{n:"海鮮ちらし寿司",g:"和",p:"魚",t:35,c:980,k:["夜","昼"],hv:1,ing:["刺身盛り合わせ 300g","米 2合","きゅうり 1本","卵 2個","きざみのり 少々"],sea:["酢","砂糖","塩","わさび"]},
+
+{n:"だし巻き卵",g:"和",p:"卵",t:15,c:280,k:["夜","昼"],ing:["卵 5個","大根 1/4本","青ねぎ 少々"],sea:["顆粒だし","醤油","みりん"]},
+{n:"かに玉",g:"中",p:"卵",t:18,c:420,k:["夜","昼"],ing:["卵 4個","かにかま 1パック","長ねぎ 1/2本","グリンピース 少々"],sea:["鶏がらスープの素","酢","醤油","片栗粉"]},
+{n:"豆腐のステーキ きのこあん",g:"和",p:"豆",t:20,c:340,k:["夜"],ing:["木綿豆腐 2丁","しめじ 1パック","えのき 1袋","青ねぎ 少々"],sea:["醤油","みりん","片栗粉","バター"]},
+{n:"油揚げの卵とじ",g:"和",p:"豆",t:15,c:280,k:["夜","昼"],ing:["油揚げ 3枚","卵 3個","玉ねぎ 1個","三つ葉 少々"],sea:["めんつゆ","みりん"]},
+{n:"納豆チャーハン",g:"中",p:"卵",t:15,c:300,k:["昼"],carb:1,ing:["ご飯 2膳分","納豆 2パック","卵 2個","長ねぎ 1本","きざみのり 少々"],sea:["醤油","ごま油","鶏がらスープの素"]},
+{n:"豆腐グラタン",g:"洋",p:"豆",t:30,c:420,k:["夜"],ing:["絹豆腐 2丁","玉ねぎ 1個","ベーコン 60g","ピザ用チーズ 100g","牛乳 200ml"],sea:["コンソメ","小麦粉","バター","塩"]},
+
+{n:"かぼちゃとひき肉のグラタン",g:"洋",p:"野菜",t:40,c:560,k:["夜"],hv:1,ing:["かぼちゃ 1/2個","合いびき肉 200g","玉ねぎ 1個","ピザ用チーズ 100g","牛乳 200ml"],sea:["コンソメ","バター","小麦粉","塩"]},
+{n:"具だくさん野菜スープ",g:"洋",p:"野菜",t:25,c:380,k:["夜","昼"],ing:["キャベツ 1/4個","にんじん 1本","玉ねぎ 1個","セロリ 1本","ウインナー 4本"],sea:["コンソメ","塩","こしょう","ローリエ"]},
+{n:"なすとトマトのチーズ焼き",g:"洋",p:"野菜",t:25,c:440,k:["夜"],ing:["なす 3本","トマト 2個","ピザ用チーズ 100g","ベーコン 60g"],sea:["オリーブオイル","にんにく","塩","こしょう"]},
+
+{n:"バジルクリームパスタ",g:"洋",p:"麺",t:18,c:460,k:["昼","夜"],ing:["スパゲッティ 200g","バジルソース 1瓶","生クリーム 100ml","ベーコン 60g"],sea:["にんにく","塩","こしょう"]},
+{n:"あさりのボンゴレ",g:"洋",p:"麺",t:22,c:560,k:["昼","夜"],ing:["スパゲッティ 200g","あさり 300g","にんにく 2片","パセリ 少々"],sea:["白ワイン","オリーブオイル","唐辛子","塩"]},
+{n:"つけ麺",g:"中",p:"麺",t:20,c:460,k:["昼"],ing:["中華麺 2玉","焼き豚 100g","メンマ 1袋","卵 2個","長ねぎ 1本"],sea:["醤油","鶏がらスープの素","酢","ごま油"]},
+{n:"ちゃんぽん",g:"中",p:"麺",t:25,c:520,k:["昼","夜"],ing:["中華麺 2玉","シーフードミックス 150g","豚こま切れ 100g","キャベツ 1/4個","もやし 1袋","にんじん 1/3本"],sea:["鶏がらスープの素","牛乳","塩","こしょう"]},
+{n:"納豆パスタ",g:"和",p:"麺",t:12,c:320,k:["昼"],ing:["スパゲッティ 200g","納豆 2パック","大葉 5枚","きざみのり 少々"],sea:["醤油","バター","めんつゆ"]},
+{n:"ざるそば",g:"和",p:"麺",t:10,c:300,k:["昼"],ing:["そば 2束","青ねぎ 少々","きざみのり 少々"],sea:["めんつゆ","わさび"]},
+{n:"焼きそばパン風ソース焼きうどん",g:"和",p:"麺",t:15,c:340,k:["昼"],ing:["ゆでうどん 2玉","キャベツ 1/4個","豚こま切れ 150g","青のり 少々"],sea:["ソース","かつお節","マヨネーズ"]},
+{n:"カレーうどん",g:"和",p:"麺",t:20,c:400,k:["昼","夜"],ing:["ゆでうどん 2玉","豚こま切れ 150g","玉ねぎ 1個","青ねぎ 少々"],sea:["カレールー","めんつゆ","片栗粉"]},
+{n:"ビビン麺",g:"韓",p:"麺",t:15,c:420,k:["昼"],ing:["中華麺 2玉","きゅうり 1本","ゆで卵 2個","キムチ 100g"],sea:["コチュジャン","酢","ごま油","砂糖"]},
+
+{n:"天丼",g:"和",p:"魚",t:40,c:720,k:["夜"],hv:1,ing:["えび 6尾","なす 1本","かぼちゃ 1/8個","ししとう 4本","ご飯 2膳分","天ぷら粉 1袋"],sea:["醤油","みりん","砂糖","揚げ油"]},
+{n:"豚キムチ丼",g:"韓",p:"豚",t:15,c:440,k:["夜","昼"],ing:["豚こま切れ 250g","キムチ 200g","卵黄 2個","青ねぎ 少々","ご飯 2膳分"],sea:["ごま油","醤油"]},
+{n:"鮭とば風 鮭の混ぜご飯",g:"和",p:"魚",t:20,c:520,k:["夜","昼"],ing:["生鮭 2切れ","大葉 5枚","白ごま 少々","ご飯 2膳分"],sea:["塩","醤油","みりん"]},
+{n:"きのこの炊き込みご飯",g:"和",p:"野菜",t:50,c:420,k:["夜"],hv:1,ing:["米 2合","しめじ 1パック","まいたけ 1パック","油揚げ 1枚","にんじん 1/3本"],sea:["醤油","みりん","顆粒だし","酒"]},
+{n:"鶏ごぼうの炊き込みご飯",g:"和",p:"鶏",t:50,c:520,k:["夜"],hv:1,ing:["米 2合","鶏もも肉 200g","ごぼう 1本","にんじん 1/2本","油揚げ 1枚"],sea:["醤油","みりん","顆粒だし","酒"]},
+{n:"チキンライス",g:"洋",p:"鶏",t:20,c:420,k:["昼","夜"],carb:1,ing:["ご飯 2膳分","鶏もも肉 200g","玉ねぎ 1個","ピーマン 2個"],sea:["ケチャップ","バター","塩","こしょう"]},
+
+{n:"石狩鍋",g:"和",p:"魚",t:35,c:700,k:["夜"],hv:1,ing:["生鮭 3切れ","白菜 1/4個","じゃがいも 2個","玉ねぎ 1個","豆腐 1丁"],sea:["味噌","バター","顆粒だし","酒"]},
+{n:"ちゃんこ鍋",g:"和",p:"鶏",t:35,c:680,k:["夜"],hv:1,ing:["鶏もも肉 300g","鶏だんご 1袋","白菜 1/4個","にんじん 1/2本","豆腐 1丁","えのき 1袋"],sea:["鶏がらスープの素","醤油","にんにく","ごま油"]},
+{n:"おでん",g:"和",p:"魚",t:60,c:720,k:["夜"],hv:1,ing:["大根 1/2本","こんにゃく 1枚","ゆで卵 4個","ちくわ 4本","さつま揚げ 1袋","昆布 少々"],sea:["醤油","みりん","顆粒だし","酒"]}
 ];
 
 const SIDE = [
@@ -714,7 +926,56 @@ const SIDE = [
 {n:"チョレギサラダ",g:["韓"],t:8,c:180,ing:["サニーレタス 1/2個","きざみのり 少々"],sea:["ごま油","醤油","酢","白ごま"]},
 {n:"卵スープ",g:["中"],t:7,c:90,ing:["卵 1個","長ねぎ 少々"],sea:["鶏がらスープの素","片栗粉","塩"]},
 {n:"じゃがバター",g:["洋"],t:15,c:120,ing:["じゃがいも 2個"],sea:["バター","塩","醤油"]},
-{n:"温野菜のマヨディップ",g:["洋"],t:12,c:230,ing:["ブロッコリー 1/2株","にんじん 1/2本","じゃがいも 1個"],sea:["マヨネーズ","味噌","塩"]}
+{n:"温野菜のマヨディップ",g:["洋"],t:12,c:230,ing:["ブロッコリー 1/2株","にんじん 1/2本","じゃがいも 1個"],sea:["マヨネーズ","味噌","塩"]},
+{n:"小松菜と油揚げのおひたし",g:["和"],t:10,c:160,ing:["小松菜 1袋","油揚げ 1枚"],sea:["めんつゆ","かつお節"]},
+{n:"アボカドの塩昆布あえ",g:["和"],t:5,c:230,ing:["アボカド 1個","塩昆布 少々"],sea:["ごま油","白ごま"]},
+{n:"トマトとツナのマリネ",g:["洋"],t:8,c:240,ing:["トマト 2個","ツナ缶 1缶","玉ねぎ 1/4個"],sea:["酢","オリーブオイル","塩"]},
+{n:"焼きねぎのマリネ",g:["洋"],t:12,c:170,ing:["長ねぎ 2本"],sea:["オリーブオイル","酢","塩","こしょう"]},
+{n:"れんこんのきんぴら",g:["和"],t:15,c:180,ing:["れんこん 200g","にんじん 1/3本"],sea:["醤油","みりん","ごま油","唐辛子"]},
+{n:"きゅうりとちくわのごま和え",g:["和"],t:8,c:170,ing:["きゅうり 2本","ちくわ 2本"],sea:["白ごま","醤油","砂糖"]},
+{n:"にんじんしりしり",g:["和"],t:12,c:150,ing:["にんじん 2本","卵 1個","ツナ缶 1缶"],sea:["醤油","ごま油","顆粒だし"]},
+{n:"きゅうりのコチュジャンあえ",g:["韓"],t:8,c:130,ing:["きゅうり 2本"],sea:["コチュジャン","ごま油","酢","白ごま"]},
+{n:"じゃがいもとベーコンの塩バター",g:["洋"],t:15,c:210,ing:["じゃがいも 3個","ベーコン 50g"],sea:["バター","塩","こしょう"]},
+{n:"白菜の塩昆布サラダ",g:["和"],t:8,c:130,ing:["白菜 1/8個","塩昆布 少々"],sea:["ごま油","白ごま"]},
+{n:"かぼちゃのそぼろあん",g:["和"],t:20,c:230,ing:["かぼちゃ 1/4個","鶏ひき肉 100g"],sea:["醤油","みりん","片栗粉","顆粒だし"]},
+{n:"豆苗とハムの中華あえ",g:["中"],t:6,c:150,ing:["豆苗 1袋","ハム 3枚"],sea:["ごま油","鶏がらスープの素","白ごま"]},
+{n:"オクラのおかか和え",g:["和"],t:8,c:170,ing:["オクラ 1袋"],sea:["かつお節","醤油"]},
+{n:"きのこのマリネ",g:["洋"],t:12,c:200,ing:["しめじ 1パック","エリンギ 1パック","にんにく 1片"],sea:["オリーブオイル","酢","塩","こしょう"]},
+{n:"ブロッコリーとゆで卵のサラダ",g:["洋"],t:12,c:240,ing:["ブロッコリー 1/2株","卵 2個"],sea:["マヨネーズ","塩","こしょう"]},
+{n:"もずく酢",g:["和"],t:3,c:120,ing:["もずく酢 2パック","きゅうり 1/2本"],sea:[]},
+{n:"豚汁",g:["和"],t:25,c:320,ing:["豚こま切れ 100g","大根 1/4本","にんじん 1/3本","ごぼう 1/2本","こんにゃく 1/2枚"],sea:["味噌","顆粒だし","ごま油"]},
+{n:"けんちん汁",g:["和"],t:25,c:280,ing:["木綿豆腐 1/2丁","大根 1/4本","にんじん 1/3本","ごぼう 1/2本","里芋 3個"],sea:["醤油","顆粒だし","ごま油"]}
+];
+
+/* 平日のお昼用の冷凍おかず。週5回のうち お肉3・野菜2 になるように割りふる。
+   金額はふたり分1回のめやす。 */
+const FROZEN_LUNCH = [
+{n:"冷凍からあげ",k:"肉",c:420},
+{n:"冷凍ハンバーグ",k:"肉",c:440},
+{n:"冷凍餃子",k:"肉",c:380},
+{n:"冷凍しゅうまい",k:"肉",c:360},
+{n:"冷凍とんかつ",k:"肉",c:460},
+{n:"冷凍チキンナゲット",k:"肉",c:400},
+{n:"冷凍ミートボール",k:"肉",c:340},
+{n:"冷凍焼き鳥",k:"肉",c:480},
+{n:"冷凍メンチカツ",k:"肉",c:440},
+{n:"冷凍豚の生姜焼き",k:"肉",c:500},
+{n:"冷凍チキンステーキ",k:"肉",c:520},
+{n:"冷凍春巻き",k:"肉",c:380},
+{n:"冷凍エビフライ",k:"肉",c:520},
+{n:"冷凍ほうれん草のソテー",k:"野菜",c:250},
+{n:"冷凍ブロッコリー",k:"野菜",c:230},
+{n:"冷凍きんぴらごぼう",k:"野菜",c:270},
+{n:"冷凍ひじきの煮物",k:"野菜",c:260},
+{n:"冷凍かぼちゃの煮物",k:"野菜",c:280},
+{n:"冷凍いんげんのごま和え",k:"野菜",c:260},
+{n:"冷凍野菜ミックスの炒めもの",k:"野菜",c:290},
+{n:"冷凍コーンとポテト",k:"野菜",c:250},
+{n:"冷凍なすの煮浸し",k:"野菜",c:280},
+{n:"冷凍切り干し大根",k:"野菜",c:260},
+{n:"冷凍ラタトゥイユ",k:"野菜",c:330},
+{n:"冷凍アスパラのベーコン巻き",k:"野菜",c:350},
+{n:"冷凍小松菜のおひたし",k:"野菜",c:240}
 ];
 
 const FROZEN = [
@@ -775,14 +1036,20 @@ const AISLE_KEYS = (()=>{
 
 /* ============================ 状態 ============================ */
 const DAYS=["月","火","水","木","金","土","日"];
+const DAYS_FULL=["月曜日","火曜日","水曜日","木曜日","金曜日","土曜日","日曜日"];
 const KEY="futarigohan.v1";
+/* 月曜はじまり・日曜おわり。平日の昼は冷凍食品。 */
 const DEFAULT_SCHEDULE=[
-  ["none","cook"],["none","frozen"],["none","cook"],["none","out"],["none","cook"],
+  ["frozen","cook"],["frozen","frozen"],["frozen","cook"],["frozen","out"],["frozen","cook"],
   ["cook","cook"],["cook","cook"]
 ];
+/* むずかしさ ☆1〜5（1〜2=簡単, 3=普通, 4〜5=大変） */
+const DEFAULT_LEVELS=[2,2,3,2,3,5,3];
 const blank=()=>({
-  have:[], want:[], ng:[], budget:8000, frozenCost:640, outCost:3000,
+  have:[], want:[], ng:[], budget:12000, frozenCost:640, outCost:3000,
   schedule:JSON.parse(JSON.stringify(DEFAULT_SCHEDULE)),
+  levels:DEFAULT_LEVELS.slice(),
+  pin:"",
   favs:[], requests:[], custom:[], weeks:{}
 });
 let state = blank();
@@ -790,9 +1057,40 @@ try{
   const raw = localStorage.getItem(KEY);
   if(raw){ const p=JSON.parse(raw); state = Object.assign(blank(), p);
     if(!Array.isArray(state.schedule)||state.schedule.length!==7) state.schedule=JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+    if(!Array.isArray(state.levels)||state.levels.length!==7) state.levels=DEFAULT_LEVELS.slice();
+    // 3段階（1,2,3）で保存されていた時期のデータを☆5段階に読みかえる
+    if(state.levels.every(n=>n>=1&&n<=3)) state.levels=state.levels.map(n=>({1:2,2:3,3:5})[n]||3);
+    state.levels=state.levels.map(n=>Math.max(1,Math.min(5,Number(n)||3)));
+    if(typeof state.pin!=="string") state.pin="";
     ["have","want","ng","favs","requests","custom"].forEach(k=>{ if(!Array.isArray(state[k])) state[k]=[]; }); }
 }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+
+/* ---- あいことば（PIN）で乱数を固定する ----
+   サーバーが無いので「同じ部屋のデータを読む」ことはできない。
+   代わりに、あいことばと週から乱数の種を作って、同じ入力なら同じ献立が出るようにする。
+   ふたりの設定（冷蔵庫・むずかしさ・リズム）がそろっていれば、画面に同じ献立が並ぶ。 */
+function strSeed(str){
+  let h=1779033703 ^ str.length;
+  for(let i=0;i<str.length;i++){
+    h=Math.imul(h ^ str.charCodeAt(i), 3432918353);
+    h=h<<13 | h>>>19;
+  }
+  h=Math.imul(h ^ h>>>16, 2246822507);
+  h=Math.imul(h ^ h>>>13, 3266489909);
+  return (h ^= h>>>16)>>>0;
+}
+function mulberry32(a){
+  return function(){
+    a=a+0x6D2B79F5|0;
+    let t=Math.imul(a ^ a>>>15, 1|a);
+    t=t+Math.imul(t ^ t>>>7, 61|t) ^ t;
+    return ((t ^ t>>>14)>>>0)/4294967296;
+  };
+}
+let RND = Math.random;
+function useSeed(key){ RND = key ? mulberry32(strSeed(key)) : Math.random; }
+const pick = arr => arr[Math.floor(RND()*arr.length)];
 
 function mondayOf(d){ const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
   const w=(x.getDay()+6)%7; x.setDate(x.getDate()-w); return x; }
@@ -853,11 +1151,34 @@ function slotList(){
   return out;
 }
 function timeLimit(s){
-  if(s.meal==="昼") return 25;
+  if(s.meal==="昼") return s.d>=5 ? 45 : 25;   // 週末の昼は時間がとれる
   return (s.d>=5) ? 70 : 35;
+}
+/* 週末の昼は時間があるので、夜向けの料理も候補に入れる。
+   そうしないと ☆4〜5 の昼がほとんど選べなくなる。 */
+function fitsSlot(r, slot){
+  return r.k.includes(slot.meal) || (slot.meal==="昼" && slot.d>=5);
 }
 /* 麺・粉もの・チャーハン系。これだけで一食が終わるものは週に何度も続かないようにする */
 const isCarb = r => r.carb===1 || r.p==="麺" || r.p==="粉";
+
+/* むずかしさは☆5段階。☆1〜2=簡単、☆3=普通、☆4〜5=大変。
+   明示（st）があればそれを使い、無ければ手間と時間から決める。 */
+const STAR_NAME = {1:"簡単", 2:"簡単", 3:"普通", 4:"大変", 5:"大変"};
+const stars = n => "★".repeat(n) + "☆".repeat(5-n);
+function recipeStars(r){
+  if(r.st) return r.st;
+  if(r.hv) return r.t>=40 ? 5 : 4;
+  if(r.t<=12) return 1;
+  if(r.t<=20) return 2;
+  if(r.t<=30) return 3;
+  if(r.t<=40) return 4;
+  return 5;
+}
+/* その日の☆に対して、どこまでの料理を許すか。前後1つ分まで。 */
+function allowedStars(S){
+  return [S-1, S, S+1].filter(n=>n>=1 && n<=5);
+}
 
 function pickSide(main, usedSides){
   const used = usedSides || new Set();
@@ -865,7 +1186,7 @@ function pickSide(main, usedSides){
   const pool = SIDE.filter(s=>!used.has(s.n) && !state.ng.some(u=>s.ing.some(g=>matches(u, ingName(g)))));
   if(!pool.length) return null;
   const scored = pool.map(s=>{
-    let sc = (s.g.includes(main.g)?8:0) + countHits(s, state.have)*4 + Math.random()*7;
+    let sc = (s.g.includes(main.g)?8:0) + countHits(s, state.have)*4 + RND()*7;
     if(isCarb(main)) sc += (s.t<=10?5:0);
     if(main.t>=35) sc += (s.t<=10?6:0);
     // 主菜と同じ材料ばかりにならないように
@@ -873,6 +1194,28 @@ function pickSide(main, usedSides){
     return {s, sc};
   }).sort((a,b)=>b.sc-a.sc);
   return scored[0].s;
+}
+
+/* 平日のお昼の冷凍おかずを、お肉3・野菜2 の割合で割りふる */
+function assignFrozenLunch(slotIds, recent){
+  const n=slotIds.length;
+  if(!n) return {};
+  const meat=Math.round(n*3/5), veg=n-meat;
+  const kinds=[...Array(meat).fill("肉"), ...Array(veg).fill("野菜")];
+  for(let i=kinds.length-1;i>0;i--){ const j=Math.floor(RND()*(i+1)); [kinds[i],kinds[j]]=[kinds[j],kinds[i]]; }
+  const used=new Set(), out={};
+  slotIds.forEach((id,i)=>{
+    const kind=kinds[i];
+    const all=FROZEN_LUNCH.filter(f=>f.k===kind);
+    // 今週すでに使ったもの → 直近の週に出したもの、の順で避ける
+    let pool=all.filter(f=>!used.has(f.n) && !(recent && recent.has(f.n)));
+    if(!pool.length) pool=all.filter(f=>!used.has(f.n));
+    if(!pool.length) pool=all;
+    const f=pick(pool);
+    used.add(f.n);
+    out[id]={mode:"frozen", recipe:f.n, cost:f.c, kind};
+  });
+  return out;
 }
 
 /* じぶんで登録したレシピも合わせた全レシピ */
@@ -883,11 +1226,17 @@ const findSide = n => SIDE.find(s=>s.n===n) || null;
 const MAX_CARB = 2;   // 麺・粉ものは一週間に2回まで
 
 function buildPlan(keepPinned){
+  useSeed(state.pin ? state.pin+"|"+weekKey() : "");   // あいことばがあれば毎回同じ結果になる
   const POOL = allMain();
-  const prevKey = ymd(addDays(cursor,-7));
-  const lastWeek = state.weeks[prevKey];
-  const lastNames = new Set();
-  if(lastWeek) Object.values(lastWeek.slots||{}).forEach(v=>{ if(v.recipe) lastNames.add(v.recipe); });
+  /* 直近3週に出したものは避ける。近い週ほど強く避ける。 */
+  const recent = new Map();
+  for(let back=1; back<=3; back++){
+    const wk = state.weeks[ymd(addDays(cursor,-7*back))];
+    if(!wk) continue;
+    Object.values(wk.slots||{}).forEach(v=>{
+      if(v.recipe && !recent.has(v.recipe)) recent.set(v.recipe, back);
+    });
+  }
 
   const old = keepPinned ? (curWeek()?.slots || {}) : {};
   const list = slotList();
@@ -938,6 +1287,12 @@ function buildPlan(keepPinned){
   const perCook = nCook>0 ? (state.budget - reserved)/nCook : avgCost;
   const pressure = Math.max(-1.4, Math.min(1.4, (avgCost - perCook)/180));
 
+  // 平日のお昼の冷凍おかずは、まとめて お肉3・野菜2 に配分する
+  const lunchIds = list
+    .filter(s=>s.mode==="frozen" && s.meal==="昼" && s.d<5 && !slots[s.d+"-"+s.meal])
+    .map(s=>s.d+"-"+s.meal);
+  Object.assign(slots, assignFrozenLunch(lunchIds, recent));
+
   let prevP=null, prevG=null;
   for(const s of list){
     const id = s.d+"-"+s.meal;
@@ -947,14 +1302,15 @@ function buildPlan(keepPinned){
       continue;
     }
     if(s.mode==="frozen"){
-      const f = FROZEN[Math.floor(Math.random()*FROZEN.length)];
+      const f = pick(FROZEN);
       slots[id]={mode:"frozen", recipe:f.n, cost:state.frozenCost}; continue;
     }
     if(s.mode==="out"){
       slots[id]={mode:"out", recipe:OUT_LABEL, cost:state.outCost}; continue;
     }
     const r = chooseMain(s, {POOL, usedNames, usedProtein, usedGenre, wantPool, prevP, prevG,
-      lastNames, pressure, avgCost, carbCount, dayCarb:!!dayCarb[s.d]});
+      recent, pressure, avgCost, carbCount, dayCarb:!!dayCarb[s.d],
+      level: state.levels[s.d] || 2});
     if(!r) continue;
     const side = (s.meal==="昼" && isCarb(r)) ? null : pickSide(r, usedSides);
     slots[id]={mode:"cook", recipe:r.n, side:side?side.n:null, cost:r.c+(side?side.c:0)};
@@ -968,30 +1324,45 @@ function buildPlan(keepPinned){
 
 function chooseMain(slot, ctx){
   const lim = timeLimit(slot);
+  const S = ctx.level || 3;
+  const allow = allowedStars(S);
   const cands=[];
   for(const r of (ctx.POOL||allMain())){
-    if(!r.k.includes(slot.meal)) continue;
+    if(!fitsSlot(r, slot)) continue;
     if(ctx.usedNames.has(r.n)) continue;
     if(hasNG(r)) continue;
     if(isCarb(r) && (ctx.carbCount||0) >= MAX_CARB) continue;
+    const rs = recipeStars(r);
+    if(!allow.includes(rs)) continue;
     let sc = 0;
+    sc += (rs===S) ? 14 : 0;          // その日の☆にぴったりのものを優先
+    sc -= Math.abs(rs-S)*6;
     sc += countHits(r, ctx.wantPool) * 16;
     sc += countHits(r, state.have) * 6;
     if(state.favs.includes(r.n)) sc += 9;
     if(r.custom) sc += 5;
-    if(ctx.lastNames.has(r.n)) sc -= 22;
+    const ago = ctx.recent && ctx.recent.get(r.n);
+    if(ago) sc -= (4-ago)*15;          // 1週前 -45 / 2週前 -30 / 3週前 -15
     if(r.p===ctx.prevP) sc -= 30;
     sc -= (ctx.usedProtein[r.p]||0) * 14;
     if(r.g===ctx.prevG) sc -= 12;
     sc -= (ctx.usedGenre[r.g]||0) * 6;
     if(isCarb(r)){ sc -= (ctx.carbCount||0)*16; if(ctx.dayCarb) sc -= 45; }
     if(r.t>lim) sc -= (r.t-lim)*0.9;
-    if(r.hv && slot.d<5 && slot.meal==="夜") sc -= 7;
     if(r.hv && slot.d>=5) sc += 6;
     if(slot.meal==="昼" && r.t<=20) sc += 6;
     sc += ((ctx.avgCost - r.c)/60) * ctx.pressure;
-    sc += Math.random()*8;
+    sc += RND()*8;
     cands.push({r, sc});
+  }
+  // ☆で絞りすぎて候補が尽きたときだけ、条件をゆるめる
+  if(!cands.length){
+    for(const r of (ctx.POOL||allMain())){
+      if(!fitsSlot(r, slot)) continue;
+      if(ctx.usedNames.has(r.n)) continue;
+      if(hasNG(r)) continue;
+      cands.push({r, sc: -Math.abs(recipeStars(r)-S)*10 + RND()*8});
+    }
   }
   if(!cands.length) return null;
   cands.sort((a,b)=>b.sc-a.sc);
@@ -1013,8 +1384,9 @@ function trimBudget(){
     const used=new Set(Object.values(w.slots).map(x=>x.recipe));
     const usedSides=new Set(Object.values(w.slots).map(x=>x.side).filter(Boolean));
     const carbs=Object.values(w.slots).filter(x=>{const r=findMain(x.recipe); return r&&isCarb(r);}).length;
-    const cheaper = allMain().filter(r=>r.k.includes(meal) && !used.has(r.n) && !hasNG(r) && r.c < v.cost-90
-        && !(isCarb(r) && carbs>=MAX_CARB))
+    const S = state.levels[+id.split("-")[0]] || 3;
+  const cheaper = allMain().filter(r=>r.k.includes(meal) && !used.has(r.n) && !hasNG(r) && r.c < v.cost-90
+        && !(isCarb(r) && carbs>=MAX_CARB) && allowedStars(S).includes(recipeStars(r)))
       .sort((a,b)=> (countHits(b,state.want)*140+countHits(b,state.have)*40-b.c)
                   - (countHits(a,state.want)*140+countHits(a,state.have)*40-a.c));
     if(!cheaper.length) return;
@@ -1027,12 +1399,18 @@ function trimBudget(){
 
 function rerollSlot(id){
   const w=curWeek(); if(!w) return;
+  useSeed("");   // 「変える」は自分の都合なので、毎回ちがう結果でよい
   const [ds,meal]=id.split("-");
   const cur=w.slots[id];
   if(cur.mode==="frozen"){
-    const pool=FROZEN.filter(f=>f.n!==cur.recipe);
-    const f=pool[Math.floor(Math.random()*pool.length)];
-    w.slots[id]={mode:"frozen",recipe:f.n,cost:state.frozenCost,pinned:cur.pinned};
+    if(cur.kind){   // 平日のお昼：肉枠・野菜枠は保ったまま入れかえる
+      const pool=FROZEN_LUNCH.filter(f=>f.k===cur.kind && f.n!==cur.recipe);
+      const f=pick(pool);
+      w.slots[id]={mode:"frozen",recipe:f.n,cost:f.c,kind:cur.kind,pinned:cur.pinned};
+    } else {
+      const f=pick(FROZEN.filter(f=>f.n!==cur.recipe));
+      w.slots[id]={mode:"frozen",recipe:f.n,cost:state.frozenCost,pinned:cur.pinned};
+    }
   } else if(cur.mode==="out"){
     return; // 外食は行き先を決めないので、変えるものがない
   } else {
@@ -1049,7 +1427,8 @@ function rerollSlot(id){
     const avgCost = POOL.reduce((a,r)=>a+r.c,0)/POOL.length;
     const r=chooseMain({d:+ds, meal, mode:"cook"},
       {POOL, usedNames:used, usedProtein, usedGenre, wantPool:state.want, prevP:null, prevG:null,
-       lastNames:new Set(), pressure:0, avgCost, carbCount, dayCarb});
+       recent:new Map(), pressure:0, avgCost, carbCount, dayCarb,
+       level: state.levels[+ds] || 2});
     if(!r) return;
     const side = (meal==="昼" && isCarb(r)) ? null : pickSide(r, usedSides);
     w.slots[id]={mode:"cook",recipe:r.n,side:side?side.n:null,cost:r.c+(side?side.c:0),pinned:cur.pinned};
@@ -1209,11 +1588,41 @@ function shareURL(){
   return location.origin + location.pathname + "#p=" + code;
 }
 
+/* 設定ごと送る。相手がこれを開くと、あいことば・リズム・むずかしさ・予算・冷蔵庫がそろう。
+   そろえたうえで同じあいことばを入れておけば、以後は各自が押しても同じ献立が出る。 */
+function encodeSettings(){
+  return b64uEnc(JSON.stringify({
+    v:SHARE_V, pin:state.pin, b:state.budget, fc:state.frozenCost, oc:state.outCost,
+    sc:state.schedule, lv:state.levels, hv:state.have, wt:state.want, ng:state.ng
+  }));
+}
+function decodeSettings(code){
+  if(code.length>8000) throw new Error("長すぎます");
+  const p=JSON.parse(b64uDec(code));
+  if(!p || p.v!==SHARE_V) throw new Error("形式が違います");
+  const modes=["none","cook","frozen","out"];
+  const okSched = Array.isArray(p.sc) && p.sc.length===7 &&
+    p.sc.every(r=>Array.isArray(r) && r.length===2 && r.every(m=>modes.includes(m)));
+  const okLv = Array.isArray(p.lv) && p.lv.length===7 && p.lv.every(n=>[1,2,3,4,5].includes(n));
+  const list = a => (Array.isArray(a)?a:[]).slice(0,80).map(x=>cut(x,40).trim()).filter(Boolean);
+  return {
+    pin: cut(p.pin,16),
+    budget: Math.max(0, Math.min(999999, Number(p.b)||0)),
+    frozenCost: Math.max(0, Math.min(99999, Number(p.fc)||0)),
+    outCost: Math.max(0, Math.min(99999, Number(p.oc)||0)),
+    schedule: okSched ? p.sc : null,
+    levels: okLv ? p.lv : null,
+    have: list(p.hv), want: list(p.wt), ng: list(p.ng)
+  };
+}
+function settingsURL(){
+  return location.origin + location.pathname + "#c=" + encodeSettings();
+}
+
 function shareText(){
   const w=curWeek(); if(!w) return "";
   const end=addDays(cursor,6);
-  const f=d=>`${d.getMonth()+1}/${d.getDate()}`;
-  const lines=[`【${f(cursor)}〜${f(end)}のごはん】`];
+  const lines=[`【${mdw(cursor)}〜${mdw(end)}のごはん】`];
   for(let d=0; d<7; d++){
     const parts=[];
     ["昼","夜"].forEach(meal=>{
@@ -1222,7 +1631,8 @@ function shareText(){
       if(v.side) s+=`（副菜：${v.side}）`;
       parts.push(s);
     });
-    if(parts.length) lines.push(DAYS[d]+" "+parts.join(" ／ "));
+    const date=addDays(cursor,d);
+    if(parts.length) lines.push(`${md(date)}(${DAYS[d]}) ${parts.join(" ／ ")}`);
   }
   const total=totalCost();
   lines.push("", `合計 ¥${total.toLocaleString()}（予算 ¥${(state.budget||0).toLocaleString()}）`);
@@ -1248,22 +1658,38 @@ async function copyOut(btn, text, label){
   }
 }
 
-let pendingPlan=null;
+let pendingPlan=null, pendingSettings=null;
+
+function showBannerError(){
+  $("banner").hidden=false;
+  $("bannertext").innerHTML="届いたリンクを読めませんでした。送り直してもらってください。";
+  $("acceptplan").hidden=true; $("rejectplan").textContent="とじる";
+}
 
 function readIncoming(){
-  const m=/[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash||"");
+  const hash=location.hash||"";
+  const cm=/[#&]c=([A-Za-z0-9_-]+)/.exec(hash);
+  if(cm){
+    history.replaceState(null,"",location.pathname+location.search);
+    let got; try{ got=decodeSettings(cm[1]); }catch(e){ showBannerError(); return; }
+    pendingSettings=got; pendingPlan=null;
+    $("acceptplan").hidden=false; $("rejectplan").textContent="やめる";
+    $("bannertext").innerHTML=`<b>パートナーから設定が届いています。</b>` +
+      ` 取り込むと、あいことば・一週間のリズム・むずかしさ・予算・冷蔵庫の中身がそろいます。` +
+      ` いまのあなたの設定は置きかわります。`;
+    $("banner").hidden=false;
+    return;
+  }
+
+  const m=/[#&]p=([A-Za-z0-9_-]+)/.exec(hash);
   if(!m) return;
   history.replaceState(null,"",location.pathname+location.search);
   $("acceptplan").hidden=false;
   $("rejectplan").textContent="やめる";
   let got;
   try{ got=decodeWeek(m[1]); }
-  catch(e){
-    const b=$("banner"); b.hidden=false;
-    $("bannertext").innerHTML="届いたリンクを読めませんでした。送り直してもらってください。";
-    $("acceptplan").hidden=true; $("rejectplan").textContent="とじる";
-    return;
-  }
+  catch(e){ showBannerError(); return; }
+  pendingSettings=null;
   const existing = state.weeks[got.week];
   if(!existing || !Object.keys(existing.slots||{}).length){
     applyIncoming(got);
@@ -1289,10 +1715,31 @@ function applyIncoming(got){
   $("banner").hidden = false;
   const d=new Date(got.week+"T00:00:00");
   $("bannertext").innerHTML = `<b>パートナーから届いた献立を開きました。</b>` +
-    ` ${d.getMonth()+1}/${d.getDate()}の週です。買い物リストも下に出ています。`;
+    ` ${mdw(d)}の週です。買い物リストも下に出ています。`;
   $("acceptplan").hidden=true;
   $("rejectplan").textContent="とじる";
   renderChips(); renderRequests(); render();
+}
+
+function applySettings(got){
+  state.pin = got.pin;
+  state.budget = got.budget || state.budget;
+  state.frozenCost = got.frozenCost || state.frozenCost;
+  state.outCost = got.outCost || state.outCost;
+  if(got.schedule) state.schedule = got.schedule;
+  if(got.levels) state.levels = got.levels;
+  state.have = got.have; state.want = got.want; state.ng = got.ng;
+  save();
+  pendingSettings=null;
+  $("pin").value = state.pin;
+  $("budget").value = state.budget;
+  $("frozencost").value = state.frozenCost;
+  $("outcost").value = state.outCost;
+  $("bannertext").innerHTML = `<b>設定をそろえました。</b>` +
+    ` 「こんだてをつくる」を押すと、パートナーと同じ献立が出ます。`;
+  $("acceptplan").hidden=true;
+  $("rejectplan").textContent="とじる";
+  renderChips(); renderRequests(); renderRhythm(); renderPinNote(); render();
 }
 
 /* ============================ PDF 書き出し ============================ */
@@ -1312,7 +1759,7 @@ function layoutShoppingPages(groups){
     weight:weight||"400",align:align||"left"});
 
   const end=addDays(cursor,6);
-  const f=d=>`${d.getMonth()+1}月${d.getDate()}日`;
+  const f=d=>`${d.getMonth()+1}月${d.getDate()}日(${DAYS[(d.getDay()+6)%7]})`;
   const count=groups.reduce((a,g)=>a+g.items.length,0);
 
   text("買い物リスト",PAD,54,INK,"700"); y+=34;
@@ -1344,11 +1791,12 @@ function layoutShoppingPages(groups){
     y+=10; ops.push({t:"rule",y,color:LINE,w:1.5}); y+=44;
     text("今週の献立",PAD,32,GREEN,"700"); y+=48;
     for(let d=0;d<7;d++){
+      const date=addDays(cursor,d);
       ["昼","夜"].forEach(m=>{
         const v=w.slots[d+"-"+m]; if(!v) return;
         room(48);
-        text(DAYS[d]+"　"+m,PAD,28,MUTED);
-        text(v.recipe+(v.side?"／"+v.side:""),PAD+130,28,INK);
+        text(`${md(date)}(${DAYS[d]}) ${m}`,PAD,26,MUTED);
+        text(v.recipe+(v.side?"／"+v.side:""),PAD+190,28,INK);
         y+=44;
       });
     }
@@ -1542,7 +1990,8 @@ function renderRhythm(){
   const box=$("rhythm"); box.innerHTML="";
   const head=document.createElement("div");
   head.className="rrow";
-  head.innerHTML=`<div></div><div class="slotlab">ひる</div><div class="slotlab">よる</div>`;
+  head.innerHTML=`<div></div><div class="slotlab">ひる</div><div class="slotlab">よる</div>`+
+    `<div class="slotlab lv" style="grid-column:auto">むずかしさ</div>`;
   box.appendChild(head);
   DAYS.forEach((d,i)=>{
     const row=document.createElement("div");
@@ -1552,7 +2001,7 @@ function renderRhythm(){
     [0,1].forEach(mi=>{
       const seg=document.createElement("div"); seg.className="seg";
       seg.setAttribute("role","group");
-      seg.setAttribute("aria-label", d+"曜"+(mi?"の夜":"の昼"));
+      seg.setAttribute("aria-label", DAYS_FULL[i]+(mi?"の夜":"の昼"));
       MODES.forEach(([m,lab])=>{
         const b=document.createElement("button");
         b.type="button"; b.dataset.m=m; b.textContent=lab;
@@ -1562,15 +2011,37 @@ function renderRhythm(){
       });
       row.appendChild(seg);
     });
+    const cur=state.levels[i]||3;
+    const lv=document.createElement("div"); lv.className="stars lv";
+    lv.setAttribute("role","group");
+    lv.setAttribute("aria-label", DAYS_FULL[i]+"のむずかしさ");
+    for(let n=1;n<=5;n++){
+      const b=document.createElement("button");
+      b.type="button";
+      b.textContent = n<=cur ? "★" : "☆";
+      if(n<=cur) b.className="on";
+      b.setAttribute("aria-label", `☆${n}（${STAR_NAME[n]}）`);
+      b.setAttribute("aria-pressed", String(cur===n));
+      b.onclick=()=>{ state.levels[i]=n; save(); renderRhythm(); };
+      lv.appendChild(b);
+    }
+    const lab=document.createElement("span");
+    lab.className="lab"; lab.textContent=STAR_NAME[cur];
+    lv.appendChild(lab);
+    row.appendChild(lv);
     box.appendChild(row);
   });
 }
 
+/* 日付には曜日をつける */
+const wd = d => DAYS[(d.getDay()+6)%7];
+const md = d => `${d.getMonth()+1}/${d.getDate()}`;
+const mdw = d => `${md(d)}(${wd(d)})`;
+
 function renderHeader(){
   const end=addDays(cursor,6);
-  const f=d=>`${d.getMonth()+1}/${d.getDate()}`;
   const thisMon = ymd(mondayOf(new Date()))===weekKey();
-  $("range").textContent = `${f(cursor)} – ${f(end)}${thisMon?" 今週":""}`;
+  $("range").textContent = `${mdw(cursor)} – ${mdw(end)}${thisMon?" 今週":""}`;
 }
 
 function renderWeek(){
@@ -1594,10 +2065,13 @@ function renderWeek(){
     card.dataset.wk=String(date.getDay());
     card.dataset.mode = modes.length===1? modes[0] : "cook";
 
+    const hasCook = ids.some(id=>w.slots[id].mode==="cook");
+    const S = state.levels[d] || 3;
     let html=`<div class="dhead">
       <div class="dbadge">${DAYS[d]}</div>
-      <div><div class="dt">${date.getMonth()+1}/${date.getDate()}</div></div>
-      <div class="dsum">${ids.length?("¥"+dayCost.toLocaleString()):""}</div>
+      <div><div class="dt">${date.getMonth()+1}/${date.getDate()}（${DAYS[d]}）</div></div>
+      <div class="dsum">${ids.length?("¥"+dayCost.toLocaleString()):""}${
+        hasCook?`<span class="lvtag" title="${STAR_NAME[S]}">${stars(S)}</span>`:""}</div>
     </div>`;
 
     if(!ids.length){
@@ -1607,7 +2081,8 @@ function renderWeek(){
       const v=w.slots[id];
       const meal=id.split("-")[1];
       const icon = v.mode==="cook"?ICONS.bowl : v.mode==="frozen"?ICONS.snow : ICONS.noren;
-      const label= v.mode==="cook"?"つくる" : v.mode==="frozen"?"冷凍食品" : "外食";
+      const label= v.mode==="cook"?"つくる"
+        : v.mode==="frozen"?(v.kind?`冷凍食品・${v.kind}のおかず`:"冷凍食品") : "外食";
       html+=`<div class="slot">
         <div class="stag"><i class="dotk" style="background:var(--${
           v.mode==="cook"?"matcha":v.mode==="frozen"?"kori":"anzu"});margin:0"></i>${
@@ -1624,6 +2099,7 @@ function renderWeek(){
             <span><span class="ic">${ICONS.clock}</span>${r?r.t:"-"}分</span>
             <span><span class="ic">${ICONS.coin}</span>¥${(v.cost||0).toLocaleString()}</span>
             <span>${esc(r?r.g:"")}</span>
+            ${r?`<span title="${STAR_NAME[recipeStars(r)]}" style="color:var(--anzu);letter-spacing:-.5px">${stars(recipeStars(r))}</span>`:""}
           </div>
           <p class="ingline">${r? r.ing.map(g=>{
             const nm=esc(ingName(g));
@@ -1756,7 +2232,8 @@ function renderSummary(){
 function syncFixedCosts(){
   const w=curWeek(); if(!w || w.from) return;
   Object.values(w.slots).forEach(v=>{
-    if(v.mode==="frozen") v.cost=state.frozenCost;
+    // 平日お昼の冷凍おかず（kind つき）は品目ごとの値段なので触らない
+    if(v.mode==="frozen" && !v.kind) v.cost=state.frozenCost;
     if(v.mode==="out"){ v.cost=state.outCost; v.recipe=OUT_LABEL; }
   });
 }
@@ -1854,10 +2331,37 @@ $("copylink").onclick=()=>{
   copyOut($("copylink"), u, "link");
 };
 $("copytext").onclick=()=>copyOut($("copytext"), shareText(), "text");
-$("acceptplan").onclick=()=>{ if(pendingPlan) applyIncoming(pendingPlan); };
-$("rejectplan").onclick=()=>{ pendingPlan=null; $("banner").hidden=true; };
+$("acceptplan").onclick=()=>{
+  if(pendingSettings) applySettings(pendingSettings);
+  else if(pendingPlan) applyIncoming(pendingPlan);
+};
+$("rejectplan").onclick=()=>{ pendingPlan=null; pendingSettings=null; $("banner").hidden=true; };
 
-renderChips(); renderRequests(); renderRhythm(); render();
+/* ---- あいことば ---- */
+function renderPinNote(){
+  const n=$("pinnote");
+  if(state.pin){
+    n.innerHTML = `あいことば「<b>${esc(state.pin)}</b>」で固定中。` +
+      `パートナーが同じあいことばを入れて、下の設定もそろっていれば、` +
+      `「こんだてをつくる」で<b>同じ献立</b>が出ます。`;
+  } else {
+    n.textContent = "同じあいことばを入れると、ふたりの画面に同じ献立が出ます。空のままだと毎回ちがう献立になります。";
+  }
+}
+$("pin").value = state.pin;
+$("pin").oninput = e=>{ state.pin = e.target.value.trim().slice(0,16); save(); renderPinNote(); };
+$("sendsetting").onclick=()=>{
+  const btn=$("sendsetting");
+  if(location.protocol==="file:" || /(^|\.)claude\.ai$/.test(location.hostname)){
+    alert("このリンクは相手が開けない場所から作られています。\nウェブに置いた版（GitHub Pages）から送ってください。");
+    return;
+  }
+  $("sharepanel").hidden=false;
+  $("sharebody").innerHTML="";
+  copyOut(btn, settingsURL(), "link");
+};
+
+renderChips(); renderRequests(); renderRhythm(); renderPinNote(); render();
 readIncoming();
 /* 相手がすでにアプリを開いた状態でリンクを踏むと、URLの後ろが変わるだけで
    ページは読み込み直されない。そのときも受け取れるようにする。 */
