@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="冷蔵庫にあるものと週予算から、月曜はじまりの一週間の献立と買い物リストをつくります。">
+<meta name="theme-color" content="#FAF6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#201E21" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ふたりごはん">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ふたりごはん — 月曜はじまりの一週間献立</title>
+</head>
+<body>
+
+<style>
+:root{
+  --paper:#FAF6F2;
+  --surface:#FFFFFF;
+  --surface-2:#F3EEE8;
+  --ink:#2F2C2E;
+  --ink-2:#6B635F;
+  --ink-3:#9C938D;
+  --line:#E3DBD2;
+  --line-2:#D2C7BB;
+
+  --matcha:#6A9E57;
+  --matcha-soft:#EDF4E9;
+  --kori:#6FA8C7;
+  --kori-soft:#E9F2F7;
+  --anzu:#E28B4A;
+  --anzu-soft:#FBF0E5;
+  --sumomo:#E4738A;
+  --sumomo-soft:#F9EAED;
+  --blush:#F3B9C2;
+
+  --over:#CE5A56;
+  --shadow:0 1px 2px rgba(60,45,35,.05), 0 6px 18px -8px rgba(60,45,35,.14);
+  --shadow-lift:0 2px 4px rgba(60,45,35,.06), 0 14px 30px -12px rgba(60,45,35,.22);
+
+  --jp:"Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN W4","Zen Maru Gothic","M PLUS Rounded 1c","UD デジタル教科書体 NP-R","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  --num:ui-monospace,"SF Mono","Cascadia Mono","Consolas","Yu Gothic UI",monospace;
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#201E21; --surface:#2A272B; --surface-2:#332F33;
+    --ink:#F0E9E4; --ink-2:#B7ADA7; --ink-3:#8A807B;
+    --line:#3D383D; --line-2:#4B454B;
+    --matcha:#8DC47A; --matcha-soft:#2C332B;
+    --kori:#8FC4DE; --kori-soft:#283136;
+    --anzu:#EFA269; --anzu-soft:#372E27;
+    --sumomo:#EE93A5; --sumomo-soft:#3A2A2E; --blush:#8C5560;
+    --over:#E8807C;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px -8px rgba(0,0,0,.5);
+    --shadow-lift:0 2px 4px rgba(0,0,0,.35), 0 14px 30px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#201E21; --surface:#2A272B; --surface-2:#332F33;
+  --ink:#F0E9E4; --ink-2:#B7ADA7; --ink-3:#8A807B;
+  --line:#3D383D; --line-2:#4B454B;
+  --matcha:#8DC47A; --matcha-soft:#2C332B;
+  --kori:#8FC4DE; --kori-soft:#283136;
+  --anzu:#EFA269; --anzu-soft:#372E27;
+  --sumomo:#EE93A5; --sumomo-soft:#3A2A2E; --blush:#8C5560;
+  --over:#E8807C;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px -8px rgba(0,0,0,.5);
+  --shadow-lift:0 2px 4px rgba(0,0,0,.35), 0 14px 30px -12px rgba(0,0,0,.6);
+}
+:root[data-theme="light"]{
+  --paper:#FAF6F2; --surface:#FFFFFF; --surface-2:#F3EEE8;
+  --ink:#2F2C2E; --ink-2:#6B635F; --ink-3:#9C938D;
+  --line:#E3DBD2; --line-2:#D2C7BB;
+  --matcha:#6A9E57; --matcha-soft:#EDF4E9;
+  --kori:#6FA8C7; --kori-soft:#E9F2F7;
+  --anzu:#E28B4A; --anzu-soft:#FBF0E5;
+  --sumomo:#E4738A; --sumomo-soft:#F9EAED; --blush:#F3B9C2;
+  --over:#CE5A56;
+  --shadow:0 1px 2px rgba(60,45,35,.05), 0 6px 18px -8px rgba(60,45,35,.14);
+  --shadow-lift:0 2px 4px rgba(60,45,35,.06), 0 14px 30px -12px rgba(60,45,35,.22);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  letter-spacing:.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 18px 80px}
+
+/* ---------- icons ---------- */
+.ic{display:inline-block;vertical-align:-.18em;flex:none}
+.ic svg{display:block}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand h1{margin:0;font-size:26px;font-weight:800;letter-spacing:.03em;line-height:1.25;text-wrap:balance}
+.brand p{margin:2px 0 0;font-size:12.5px;color:var(--ink-2);letter-spacing:.05em}
+.weeknav{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:5px 6px;box-shadow:var(--shadow)}
+.weeknav .range{font-family:var(--num);font-size:13px;padding:0 8px;min-width:132px;text-align:center;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+.arw{width:30px;height:30px;border-radius:999px;border:0;background:var(--surface-2);color:var(--ink-2);
+  cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;font-family:var(--jp)}
+.arw:hover{background:var(--matcha-soft);color:var(--matcha)}
+
+/* ---------- panels ---------- */
+.panels{display:grid;gap:14px;grid-template-columns:1fr;margin-bottom:16px}
+@media(min-width:800px){.panels{grid-template-columns:1.35fr .85fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow)}
+.pad{padding:16px 17px}
+.ph{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.ph h2{margin:0;font-size:15px;font-weight:800;letter-spacing:.04em}
+.ph .sub{margin-left:auto;font-size:11.5px;color:var(--ink-3);letter-spacing:.03em}
+
+/* tri-state chips */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin:-4px 0 11px}
+.legend b{font-weight:700}
+.dotk{display:inline-block;width:9px;height:9px;border-radius:3px;vertical-align:0;margin-right:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--jp);font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);
+  transition:transform .12s ease,background .12s ease,border-color .12s ease,color .12s ease}
+.chip:hover{transform:translateY(-1px);border-color:var(--line-2)}
+.chip[data-s="1"]{background:var(--matcha-soft);border-color:var(--matcha);color:var(--matcha);font-weight:700}
+.chip[data-s="2"]{background:var(--anzu-soft);border-color:var(--anzu);color:var(--anzu);font-weight:700}
+.chip[data-s="2"]::before{content:"★ ";font-size:11px}
+.chip.ngc{background:transparent;border-style:dashed;border-color:var(--line-2);color:var(--ink-3)}
+.chip.ngc:hover{border-color:var(--over);color:var(--over)}
+.addrow{display:flex;gap:7px;margin-top:11px}
+input[type=text],input[type=number]{font-family:var(--jp);font-size:14px;padding:8px 12px;border-radius:11px;
+  border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);min-width:0;flex:1}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2.5px solid var(--matcha);outline-offset:2px}
+.mini{border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:11px;
+  padding:8px 13px;font-family:var(--jp);font-size:13px;cursor:pointer;white-space:nowrap}
+.mini:hover{border-color:var(--matcha);color:var(--matcha)}
+.hint{font-size:11.5px;color:var(--ink-3);margin:9px 0 0;line-height:1.6}
+
+.chip.reqc{background:var(--sumomo-soft);border-color:var(--sumomo);color:var(--sumomo);font-weight:700}
+.chip.cusc{background:var(--kori-soft);border-color:var(--kori);color:var(--kori)}
+.myrec{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.myrec summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2);list-style:none;
+  display:flex;align-items:center;gap:7px}
+.myrec summary::-webkit-details-marker{display:none}
+.myrec summary::before{content:"＋";display:grid;place-items:center;width:20px;height:20px;border-radius:7px;
+  background:var(--surface-2);color:var(--ink-3);font-size:13px;flex:none}
+.myrec[open] summary::before{content:"−"}
+.myrec summary:hover{color:var(--matcha)}
+.cform{display:grid;grid-template-columns:auto 1fr;gap:8px 11px;align-items:center;margin-top:13px}
+.cform label{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.cform input,.cform select{width:100%;flex:none}
+.cform select{font-family:var(--jp);font-size:14px;padding:8px 12px;border-radius:11px;
+  border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.cform .cnote{grid-column:1/-1;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.cform #c-save{grid-column:1/-1;justify-self:start;border-color:var(--matcha);color:var(--matcha);font-weight:700}
+@media(max-width:520px){.cform{grid-template-columns:1fr}.cform label{margin-bottom:-4px}}
+.reqmark{display:inline-block;background:var(--sumomo-soft);color:var(--sumomo);border-radius:6px;
+  padding:0 6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;vertical-align:2px;margin-left:6px}
+
+/* budget */
+.money{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px}
+.money .yen{font-family:var(--num);font-size:15px;color:var(--ink-3)}
+.money input{flex:0 1 150px;font-family:var(--num);font-size:22px;font-weight:700;padding:4px 10px;
+  text-align:right;font-variant-numeric:tabular-nums}
+.money .per{font-size:12px;color:var(--ink-3)}
+.costset{display:grid;grid-template-columns:1fr auto;gap:7px 10px;align-items:center;font-size:12.5px;
+  color:var(--ink-2);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.costset input{flex:none;width:104px;font-family:var(--num);text-align:right;font-size:13px;padding:5px 9px;
+  font-variant-numeric:tabular-nums}
+
+/* rhythm grid */
+.rhythm{display:grid;gap:7px}
+.rrow{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center}
+.rrow .dw{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;
+  font-size:13px;background:var(--surface-2);color:var(--ink-2)}
+.rrow.sat .dw{background:var(--kori-soft);color:var(--kori)}
+.rrow.sun .dw{background:var(--sumomo-soft);color:var(--sumomo)}
+.seg{display:flex;gap:3px;background:var(--surface-2);border-radius:10px;padding:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:5px 2px;cursor:pointer;
+  font-family:var(--jp);font-size:11.5px;color:var(--ink-3);display:grid;place-items:center;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700;
+  box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg button[aria-pressed="true"][data-m="cook"]{color:var(--matcha)}
+.seg button[aria-pressed="true"][data-m="frozen"]{color:var(--kori)}
+.seg button[aria-pressed="true"][data-m="out"]{color:var(--anzu)}
+.slotlab{font-size:10.5px;color:var(--ink-3);letter-spacing:.1em;text-align:center;padding-bottom:1px}
+
+/* generate */
+.gobar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0 18px}
+.go{border:0;border-radius:14px;padding:14px 26px;cursor:pointer;font-family:var(--jp);font-size:16px;
+  font-weight:800;letter-spacing:.06em;color:#fff;background:var(--matcha);
+  display:flex;align-items:center;gap:9px;box-shadow:0 3px 0 rgba(0,0,0,.12),var(--shadow);
+  transition:transform .1s ease,box-shadow .1s ease}
+.go:hover{transform:translateY(-2px);box-shadow:0 5px 0 rgba(0,0,0,.12),var(--shadow-lift)}
+.go:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.gonote{font-size:12px;color:var(--ink-3)}
+
+/* 共有 */
+.share{border:0;border-radius:14px;padding:13px 20px;cursor:pointer;font-family:var(--jp);font-size:14px;
+  font-weight:700;letter-spacing:.04em;color:var(--matcha);background:var(--surface);
+  border:1.5px solid var(--matcha);display:flex;align-items:center;gap:8px}
+.share:hover{background:var(--matcha-soft)}
+.share:disabled{opacity:.4;cursor:default;border-color:var(--line);color:var(--ink-3);background:var(--surface)}
+.sharepanel{margin:0 0 18px;padding:16px 17px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--shadow)}
+.sharepanel[hidden]{display:none}
+.sharepanel .rtools{margin-top:12px}
+.linkbox{width:100%;margin-top:11px;font-family:var(--num);font-size:11.5px;padding:9px 11px;
+  border-radius:10px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+  overflow-x:auto;white-space:nowrap}
+.textbox{width:100%;min-height:150px;margin-top:11px;font-family:var(--jp);font-size:12.5px;line-height:1.8;
+  padding:11px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);
+  resize:vertical}
+
+/* 届いた献立のお知らせ */
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:13px 16px;
+  background:var(--sumomo-soft);border:1.5px solid var(--sumomo);border-radius:var(--r)}
+.banner[hidden]{display:none}
+.banner p{margin:0;font-size:13.5px;flex:1;min-width:190px;line-height:1.6}
+.banner b{font-weight:800}
+.banner .mini{border-color:var(--sumomo);color:var(--sumomo);font-weight:700;background:var(--surface)}
+.banner .mini.ghost{border-color:var(--line);color:var(--ink-3);font-weight:400}
+
+/* week */
+.week{display:grid;gap:13px;grid-template-columns:1fr}
+@media(min-width:560px){.week{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:920px){.week{grid-template-columns:repeat(3,1fr)}}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative}
+.day.anim{animation:pop .3s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes pop{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+.dhead{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.dbadge{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:15px;
+  background:var(--surface-2);color:var(--ink-2);flex:none}
+.dhead .dt{font-family:var(--num);font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dhead .dsum{margin-left:auto;font-family:var(--num);font-size:12.5px;color:var(--ink-2);
+  font-variant-numeric:tabular-nums}
+.day[data-mode="frozen"] .dbadge{background:var(--kori-soft);color:var(--kori)}
+.day[data-mode="out"] .dbadge{background:var(--anzu-soft);color:var(--anzu)}
+.day[data-mode="cook"] .dbadge{background:var(--matcha-soft);color:var(--matcha)}
+.day[data-wk="6"] .dt{color:var(--kori)}
+.day[data-wk="0"] .dt{color:var(--sumomo)}
+
+.slot{padding:13px 14px;border-top:1px dashed var(--line)}
+.slot:first-of-type{border-top:0}
+.slot .stag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:.14em;
+  color:var(--ink-3);margin-bottom:5px}
+.dish{display:flex;align-items:flex-start;gap:9px}
+.dish h3{margin:0;font-size:16.5px;font-weight:800;line-height:1.35;letter-spacing:.02em;text-wrap:balance}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:5px;font-family:var(--num);font-size:12px;
+  color:var(--ink-2);font-variant-numeric:tabular-nums;align-items:center}
+.meta span{display:inline-flex;align-items:center;gap:4px}
+.ingline{margin:7px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.65}
+.sideline{margin:6px 0 0;font-size:12.5px;color:var(--ink-2);display:flex;gap:5px;align-items:flex-start}
+.sideline b{font-weight:700;color:var(--ink-3);font-size:11px;letter-spacing:.08em;flex:none;
+  padding-top:1px}
+.mark{display:inline-block;background:var(--matcha-soft);color:var(--matcha);border-radius:5px;
+  padding:0 5px;font-weight:700;font-size:12px}
+.acts{display:flex;gap:5px;margin-top:9px}
+.act{border:1.5px solid var(--line);background:var(--surface);border-radius:9px;padding:4px 9px;cursor:pointer;
+  font-family:var(--jp);font-size:11.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px}
+.act:hover{border-color:var(--matcha);color:var(--matcha)}
+.act[aria-pressed="true"]{background:var(--anzu-soft);border-color:var(--anzu);color:var(--anzu)}
+.act.fav[aria-pressed="true"]{background:#FBEBEE;border-color:var(--sumomo);color:var(--sumomo)}
+:root[data-theme="dark"] .act.fav[aria-pressed="true"]{background:#3A2A2E}
+.slot.empty{color:var(--ink-3);font-size:12.5px;padding:10px 14px}
+
+/* mode textures */
+.day[data-mode="frozen"]{background:
+  repeating-linear-gradient(115deg,transparent 0 13px,rgba(111,168,199,.07) 13px 15px),var(--surface)}
+.day[data-mode="out"]{background:var(--surface);border-style:dashed;border-color:var(--line-2)}
+.day[data-mode="out"] .dhead{border-bottom-style:dashed}
+
+.pick{width:100%;font-family:var(--jp);font-size:13.5px;padding:7px 10px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);margin-top:7px}
+
+/* summary */
+.sum{display:grid;gap:14px;grid-template-columns:1fr;margin-top:22px}
+@media(min-width:800px){.sum{grid-template-columns:.9fr 1.1fr;align-items:start}}
+.gauge{height:15px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:12px 0 8px;
+  border:1px solid var(--line)}
+.gauge i{display:block;height:100%;background:var(--matcha);border-radius:999px;
+  transition:width .5s cubic-bezier(.2,.8,.3,1)}
+.gauge.over i{background:var(--over)}
+.bignum{font-family:var(--num);font-variant-numeric:tabular-nums;font-size:30px;font-weight:800;
+  letter-spacing:-.01em}
+.bl{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bl .of{font-family:var(--num);font-size:13px;color:var(--ink-3)}
+.verdict{font-size:13px;margin-top:4px;font-weight:700}
+.verdict.ok{color:var(--matcha)}
+.verdict.over{color:var(--over)}
+.brk{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:6px}
+.brkrow{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.brkrow .bn{margin-left:auto;font-family:var(--num);font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* receipt */
+.receipt{background:var(--surface);border:1px solid var(--line);border-bottom:0;
+  border-radius:var(--r) var(--r) 0 0;box-shadow:var(--shadow);position:relative;padding:16px 17px 14px}
+.receipt::after{content:"";position:absolute;left:-1px;right:-1px;top:100%;height:11px;background:var(--surface);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='11' viewBox='0 0 18 11'%3E%3Cpath d='M0 0 L9 11 L18 0 Z' fill='%23000'/%3E%3C/svg%3E") 0 0/18px 11px repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='11' viewBox='0 0 18 11'%3E%3Cpath d='M0 0 L9 11 L18 0 Z' fill='%23000'/%3E%3C/svg%3E") 0 0/18px 11px repeat-x}
+.shoplist{display:grid;gap:14px;margin-top:4px}
+.sgroup h4{margin:0 0 5px;font-size:11px;letter-spacing:.16em;color:var(--ink-3);font-weight:700;
+  display:flex;align-items:center;gap:6px}
+.sgroup h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.sitem{display:flex;align-items:center;gap:9px;padding:3px 0;cursor:pointer;font-size:13.5px}
+.sitem input{appearance:none;width:17px;height:17px;border-radius:6px;border:1.7px solid var(--line-2);
+  background:var(--surface);flex:none;cursor:pointer;position:relative;margin:0}
+.sitem input:checked{background:var(--matcha);border-color:var(--matcha)}
+.sitem input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:4px;height:9px;
+  border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(42deg)}
+.sitem .nm{flex:1;min-width:0}
+.sitem .qt{font-family:var(--num);font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;
+  flex:none}
+.sitem input:checked ~ .nm,.sitem input:checked ~ .qt{text-decoration:line-through;color:var(--ink-3)}
+.have-note{font-size:11.5px;color:var(--ink-3);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);
+  line-height:1.7}
+.have-note b{color:var(--matcha);font-weight:700}
+.rtools{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+#copybox{width:100%;min-height:120px;margin-top:9px;font-family:var(--num);font-size:12px;padding:10px;
+  border-radius:10px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink)}
+
+.empty-state{text-align:center;padding:46px 20px;color:var(--ink-3);font-size:13.5px;line-height:1.9}
+.empty-state .ic{opacity:.65;margin-bottom:6px}
+
+footer{margin-top:34px;font-size:11.5px;color:var(--ink-3);text-align:center;line-height:1.8}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  .panels,.gobar,.weeknav,.acts,.rtools,footer,.pick{display:none!important}
+  body{background:#fff}
+  .card,.day,.receipt{box-shadow:none;break-inside:avoid}
+}
+</style>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <span class="ic" id="logo"></span>
+      <div>
+        <h1>ふたりごはん</h1>
+        <p>月曜はじまりの一週間献立</p>
+      </div>
+    </div>
+    <div class="weeknav">
+      <button class="arw" id="prevw" aria-label="前の週">‹</button>
+      <span class="range" id="range"></span>
+      <button class="arw" id="nextw" aria-label="次の週">›</button>
+      <button class="arw" id="thisw" aria-label="今週にもどる" title="今週にもどる">⌂</button>
+    </div>
+  </div>
+
+  <div class="banner" id="banner" hidden>
+    <span class="ic" id="i-inbox"></span>
+    <p id="bannertext"></p>
+    <button class="mini" id="acceptplan">取り込む</button>
+    <button class="mini ghost" id="rejectplan">やめる</button>
+  </div>
+
+  <div class="panels">
+
+   <div style="display:grid;gap:14px;align-content:start">
+    <section class="card pad">
+      <div class="ph">
+        <span class="ic" id="i-fridge"></span>
+        <h2>冷蔵庫にあるもの</h2>
+        <span class="sub">タップで切りかえ</span>
+      </div>
+      <div class="legend">
+        <span><i class="dotk" style="background:var(--matcha)"></i><b>ある</b>：あれば使う</span>
+        <span><i class="dotk" style="background:var(--anzu)"></i><b>★早く使いたい</b>：最優先で週前半に</span>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="addrow">
+        <input type="text" id="addfood" placeholder="ほかの食材を追加（例：れんこん）" aria-label="食材を追加">
+        <button class="mini" id="addbtn">追加</button>
+      </div>
+      <div class="ph" style="margin:18px 0 9px">
+        <span class="ic" id="i-ng"></span>
+        <h2 style="font-size:13.5px">きらいなもの・入れたくないもの</h2>
+      </div>
+      <div class="chips" id="ngchips"></div>
+      <div class="addrow">
+        <input type="text" id="addng" placeholder="例：セロリ" aria-label="苦手な食材を追加">
+        <button class="mini" id="addngbtn">追加</button>
+      </div>
+    </section>
+
+    <section class="card pad">
+      <div class="ph">
+        <span class="ic" id="i-note"></span>
+        <h2>今週つくりたい料理</h2>
+        <span class="sub">早い日から順に入ります</span>
+      </div>
+      <div class="chips" id="reqchips"></div>
+      <div class="addrow">
+        <input type="text" id="addreq" list="recipelist" placeholder="料理名で検索（例：ハンバーグ）" aria-label="つくりたい料理を追加">
+        <datalist id="recipelist"></datalist>
+        <button class="mini" id="addreqbtn">入れる</button>
+      </div>
+      <p class="hint">つくり終えたら × で消してください。消すまで毎週入ります。</p>
+
+      <details class="myrec">
+        <summary>じぶんのレシピを登録する</summary>
+        <div class="cform">
+          <label for="c-n">料理名</label><input type="text" id="c-n" placeholder="祖母のカレー">
+          <label for="c-t">時間（分）</label><input type="number" id="c-t" value="30" min="5" step="5">
+          <label for="c-c">材料費（ふたり分・円）</label><input type="number" id="c-c" value="500" min="0" step="50">
+          <label for="c-g">ジャンル</label>
+          <select id="c-g"><option>和</option><option>洋</option><option>中</option><option>韓</option><option>エス</option></select>
+          <label for="c-p">主な材料</label>
+          <select id="c-p"><option value="鶏">鶏肉</option><option value="豚">豚肉</option><option value="牛">牛肉</option>
+            <option value="ひき">ひき肉</option><option value="魚">魚介</option><option value="卵">卵</option>
+            <option value="豆">豆腐・大豆</option><option value="野菜">野菜</option><option value="麺">麺・粉もの</option></select>
+          <label for="c-k">つくる時間帯</label>
+          <select id="c-k"><option value="夜">夜だけ</option><option value="昼,夜">昼も夜も</option><option value="昼">昼だけ</option></select>
+          <label for="c-i">材料</label>
+          <input type="text" id="c-i" placeholder="鶏もも肉 300g, 玉ねぎ 2個, にんじん 1本">
+          <span class="cnote">材料は「名前 分量」をカンマで区切って。買い物リストに反映されます。</span>
+          <button class="mini" id="c-save">登録する</button>
+        </div>
+        <div class="chips" id="customchips" style="margin-top:10px"></div>
+      </details>
+    </section>
+   </div>
+
+    <div style="display:grid;gap:14px;align-content:start">
+
+      <section class="card pad">
+        <div class="ph">
+          <span class="ic" id="i-purse"></span>
+          <h2>今週のごはん予算</h2>
+        </div>
+        <div class="money">
+          <span class="yen">¥</span>
+          <input type="number" id="budget" min="0" step="500" value="8000" aria-label="週予算">
+          <span class="per">／ ふたり・一週間</span>
+        </div>
+        <div class="costset">
+          <label for="frozencost">冷凍食品の日のめやす</label>
+          <input type="number" id="frozencost" step="50" aria-label="冷凍食品の日の費用">
+          <label for="outcost">外食の日のめやす</label>
+          <input type="number" id="outcost" step="100" aria-label="外食の日の費用">
+        </div>
+        <p class="hint">この予算は「平日の夜＋週末の昼夜」の食材費・外食費だけの目安です。朝食や飲みものは含みません。</p>
+      </section>
+
+      <section class="card pad">
+        <div class="ph">
+          <span class="ic" id="i-cal"></span>
+          <h2>一週間のリズム</h2>
+        </div>
+        <div class="rhythm" id="rhythm"></div>
+        <p class="hint">火曜は冷凍食品、木曜は外食を初期設定にしています。気分で変えてください。</p>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="gobar">
+    <button class="go" id="gen"><span class="ic" id="i-spark"></span>こんだてをつくる</button>
+    <button class="share" id="sharebtn" disabled><span class="ic" id="i-send"></span>この週を送る</button>
+    <span class="gonote" id="gonote"></span>
+  </div>
+
+  <section class="sharepanel" id="sharepanel" hidden>
+    <div class="ph">
+      <span class="ic" id="i-send2"></span>
+      <h2>パートナーに送る</h2>
+    </div>
+    <p class="hint" style="margin:0">
+      リンクを開くと、相手の画面にもこの週の献立が入ります。買い物リストも同じものが出ます。
+    </p>
+    <div class="rtools">
+      <button class="mini" id="copylink" style="border-color:var(--matcha);color:var(--matcha);font-weight:700">リンクをコピー</button>
+      <button class="mini" id="copytext">文章をコピー</button>
+      <button class="mini" id="closeshare">とじる</button>
+    </div>
+    <div id="sharebody"></div>
+  </section>
+
+  <div id="weekwrap"></div>
+  <div id="sumwrap"></div>
+
+  <footer>ふたりのための献立メモ。データはこの端末のブラウザだけに保存されます。</footer>
+</div>
+
+<script>
+"use strict";
+
+/* ============================ かわいいアイコン ============================ */
+const S = (inner, size=26) =>
+ `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" stroke="currentColor"
+   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const face = (cx,cy,r=1) =>
+ `<circle cx="${cx-3.2}" cy="${cy}" r="${r}" fill="currentColor" stroke="none"/>
+  <circle cx="${cx+3.2}" cy="${cy}" r="${r}" fill="currentColor" stroke="none"/>
+  <path d="M${cx-1.9} ${cy+2.4}q1.9 1.7 3.8 0" stroke-width="1.6"/>
+  <ellipse cx="${cx-6.2}" cy="${cy+1.6}" rx="1.7" ry="1.1" fill="var(--blush)" stroke="none"/>
+  <ellipse cx="${cx+6.2}" cy="${cy+1.6}" rx="1.7" ry="1.1" fill="var(--blush)" stroke="none"/>`;
+
+const ICONS = {
+  logo: (()=>{
+    const onigiri=(cx,tint)=>`
+      <path d="M${cx} 4.2c2.9 0 7 10.6 7 16.1 0 3.7-3.2 5.7-7 5.7s-7-2-7-5.7c0-5.5 4.1-16.1 7-16.1z" fill="${tint}"/>
+      <rect x="${cx-3.9}" y="20.6" width="7.8" height="4.6" rx="1.4" fill="var(--matcha-soft)"/>
+      <circle cx="${cx-2.7}" cy="15" r="1.05" fill="currentColor" stroke="none"/>
+      <circle cx="${cx+2.7}" cy="15" r="1.05" fill="currentColor" stroke="none"/>
+      <path d="M${cx-1.7} 17.4q1.7 1.6 3.4 0" stroke-width="1.5"/>
+      <ellipse cx="${cx-5.2}" cy="16.6" rx="1.6" ry="1" fill="var(--blush)" stroke="none"/>
+      <ellipse cx="${cx+5.2}" cy="16.6" rx="1.6" ry="1" fill="var(--blush)" stroke="none"/>`;
+    return S(onigiri(8.5,"var(--surface-2)")+onigiri(23.5,"var(--anzu-soft)"), 46);
+  })(),
+
+  fridge: S(`<rect x="7" y="3.5" width="18" height="25" rx="4.5" fill="var(--matcha-soft)"/>
+    <path d="M7 13h18"/><path d="M11 8v2.6"/><path d="M11 16.5v2.8"/>${face(16,21.5)}`, 24),
+
+  purse: S(`<path d="M5 15.5c0-4 5-6.5 11-6.5s11 2.5 11 6.5v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z" fill="var(--anzu-soft)"/>
+    <path d="M5.5 12.5h21"/><circle cx="11" cy="9.5" r="2.6"/><circle cx="21" cy="9.5" r="2.6"/>
+    ${face(16,19)}`, 24),
+
+  cal: S(`<rect x="4" y="7" width="24" height="21" rx="5" fill="var(--kori-soft)"/>
+    <path d="M4 13.5h24"/><path d="M10.5 4v5"/><path d="M21.5 4v5"/>
+    <circle cx="11" cy="18.5" r="1.15" fill="currentColor" stroke="none"/>
+    <circle cx="16" cy="18.5" r="1.15" fill="currentColor" stroke="none"/>
+    <circle cx="21" cy="18.5" r="1.15" fill="currentColor" stroke="none"/>
+    <circle cx="11" cy="23" r="1.15" fill="currentColor" stroke="none"/>
+    <circle cx="16" cy="23" r="1.15" fill="currentColor" stroke="none"/>`, 24),
+
+  basket: S(`<path d="M4.5 12h23l-2.4 12.4a4 4 0 0 1-3.9 3.2H10.8a4 4 0 0 1-3.9-3.2z" fill="var(--matcha-soft)"/>
+    <path d="M3 12h26"/><path d="M11 12 14 4.5"/><path d="M21 12 18 4.5"/>${face(16,19.5)}`, 24),
+
+  bowl: S(`<path d="M4 14h24c0 6.6-5.4 11-12 11S4 20.6 4 14z" fill="var(--matcha-soft)"/>
+    <path d="M2.5 14h27"/><path d="M11 9.5c1.4-1.4-1-2.6.4-4.2"/><path d="M16.4 8.5c1.4-1.4-1-2.6.4-4.2"/>
+    <path d="M21.8 9.5c1.4-1.4-1-2.6.4-4.2"/>${face(16,18.5,.9)}`, 20),
+
+  snow: S(`<path d="M7.5 8h17l-1.6 16.3a4 4 0 0 1-4 3.7H13a4 4 0 0 1-4-3.7z" fill="var(--kori-soft)"/>
+    <path d="M8 8c0-2.2 1.8-4 4-4h8c2.2 0 4 1.8 4 4"/>
+    <path d="M16 12.5v9"/><path d="M12.2 14.7 19.8 19.3"/><path d="M19.8 14.7 12.2 19.3"/>`, 20),
+
+  noren: S(`<path d="M3 9.5c0-2.5 5.8-4.5 13-4.5s13 2 13 4.5v2H3z" fill="var(--anzu-soft)"/>
+    <path d="M5 11.5h22v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="var(--surface)"/>
+    <path d="M12.3 11.8v11.7"/><path d="M19.7 11.8v11.7"/>${face(16,17,.85)}`, 20),
+
+  spark: S(`<path d="M16 4.5 18.6 12l7.5 2.6-7.5 2.6L16 24.7 13.4 17.2 5.9 14.6l7.5-2.6z" fill="currentColor" stroke-width="1.6"/>
+    <path d="M25.5 22.5 26.6 25.6 29.7 26.7 26.6 27.8 25.5 30.9 24.4 27.8 21.3 26.7 24.4 25.6z" fill="currentColor" stroke-width="1.2"/>`, 20),
+
+  pin: S(`<path d="M13 3.5h6l-1 8 5.5 5.5H8.5L14 11.5z" fill="currentColor" stroke-width="1.6"/>
+    <path d="M16 17v11"/>`, 13),
+
+  heart: S(`<path d="M16 27C8 21.5 4 17.6 4 13.2 4 9.2 7 6.5 10.5 6.5c2.3 0 4.3 1.2 5.5 3 1.2-1.8 3.2-3 5.5-3C25 6.5 28 9.2 28 13.2c0 4.4-4 8.3-12 13.8z" fill="currentColor" stroke-width="1.6"/>`, 13),
+
+  shuf: S(`<path d="M3.5 8.5h5.2c3 0 4.4 2.2 6.3 5s3.3 5 6.3 5h5.2"/>
+    <path d="M3.5 23.5h5.2c3 0 4.4-2.2 6.3-5"/><path d="M20.5 8.5h6.2"/>
+    <path d="M23.5 5.2 27 8.5 23.5 11.8"/><path d="M23.5 15.2 27 18.5 23.5 21.8"/>`, 13),
+
+  clock: S(`<circle cx="16" cy="16" r="12"/><path d="M16 9.5V16l4.5 3"/>`, 13),
+
+  coin: S(`<circle cx="16" cy="16" r="12" fill="var(--anzu-soft)"/>
+    <path d="M11.5 10.5 16 16.5l4.5-6"/><path d="M16 16.5V23"/>
+    <path d="M12.2 17.6h7.6"/><path d="M12.2 20.4h7.6"/>`, 13),
+
+  ng: S(`<circle cx="16" cy="16" r="12" fill="var(--surface-2)"/><path d="M8 8 24 24"/>`, 20),
+
+  note: S(`<path d="M6 5.5a3 3 0 0 1 3-3h9.5L26 10v16.5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="var(--sumomo-soft)"/>
+    <path d="M18 2.8V10h7.4"/><path d="M10.5 17h8"/><path d="M10.5 21.5h5"/>
+    <ellipse cx="12" cy="13" rx="1.6" ry="1" fill="var(--blush)" stroke="none"/>
+    <ellipse cx="20" cy="13" rx="1.6" ry="1" fill="var(--blush)" stroke="none"/>`, 24),
+
+  pdf: S(`<path d="M7 4.5a2.5 2.5 0 0 1 2.5-2.5h8L25 9.5V27a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 7 27z" fill="var(--surface-2)"/>
+    <path d="M17.5 2.3V10H25"/><path d="M16 14.5v8"/><path d="M12.4 19 16 22.6 19.6 19"/>`, 13),
+
+  send: S(`<path d="M4 6.5 28 16 4 25.5l4.6-9.5z" fill="var(--matcha-soft)"/>
+    <path d="M8.6 16H28"/>`, 19),
+
+  inbox: S(`<path d="M3.5 17.5h6l1.6 3.4h9.8l1.6-3.4h6v7.5a3 3 0 0 1-3 3h-19a3 3 0 0 1-3-3z" fill="var(--sumomo-soft)"/>
+    <path d="M3.5 17.5 7.4 6.2a3 3 0 0 1 2.8-2h11.6a3 3 0 0 1 2.8 2l3.9 11.3"/>
+    <path d="M16 8.2v6.4"/><path d="M12.7 11.4 16 14.7l3.3-3.3"/>`, 24),
+
+  cook: S(`<path d="M8 15c-2.6-.6-4.2-2.6-4.2-5 0-3.2 2.8-5.4 5.8-4.8C10.5 3 13 1.8 16 1.8s5.5 1.2 6.4 3.4c3-.6 5.8 1.6 5.8 4.8 0 2.4-1.6 4.4-4.2 5z" fill="var(--matcha-soft)"/>
+    <path d="M8 15h16v9a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="var(--surface)"/>${face(16,20.5,.9)}`, 22)
+};
+document.getElementById("logo").innerHTML = ICONS.logo;
+document.getElementById("i-fridge").innerHTML = ICONS.fridge;
+document.getElementById("i-purse").innerHTML = ICONS.purse;
+document.getElementById("i-cal").innerHTML = ICONS.cal;
+document.getElementById("i-spark").innerHTML = ICONS.spark;
+document.getElementById("i-ng").innerHTML = ICONS.ng;
+document.getElementById("i-note").innerHTML = ICONS.note;
+document.getElementById("i-send").innerHTML = ICONS.send;
+document.getElementById("i-send2").innerHTML = ICONS.send;
+document.getElementById("i-inbox").innerHTML = ICONS.inbox;
+
+/* ============================ レシピ ============================ */
+/* c = ふたり分の材料費めやす(円) / t = 調理時間(分) / p = 主なたんぱく源 / g = ジャンル
+   k = 使える枠 / ing = 買うもの / sea = 調味料 / hv = 手間がかかる（週末向き） */
+const MAIN = [
+{n:"鶏の唐揚げ",g:"和",p:"鶏",t:35,c:600,k:["夜"],hv:1,ing:["鶏もも肉 400g","レモン 1/2個","レタス 1/4個"],sea:["醤油","酒","にんにく","しょうが","片栗粉","揚げ油"]},
+{n:"親子丼",g:"和",p:"鶏",t:20,c:460,k:["夜","昼"],ing:["鶏もも肉 250g","卵 4個","玉ねぎ 1個","ご飯 2膳分"],sea:["めんつゆ","砂糖"]},
+{n:"鶏むね肉のみそマヨ焼き",g:"和",p:"鶏",t:25,c:380,k:["夜"],ing:["鶏むね肉 300g","キャベツ 1/6個","しめじ 1パック"],sea:["味噌","マヨネーズ","みりん"]},
+{n:"チキン南蛮",g:"和",p:"鶏",t:35,c:590,k:["夜"],hv:1,ing:["鶏むね肉 350g","卵 2個","玉ねぎ 1/2個","レタス 1/4個"],sea:["酢","砂糖","醤油","マヨネーズ","小麦粉"]},
+{n:"鶏そぼろと卵の二色丼",g:"和",p:"鶏",t:20,c:390,k:["夜","昼"],ing:["鶏ひき肉 250g","卵 3個","絹さや 少々","ご飯 2膳分"],sea:["醤油","みりん","砂糖","しょうが"]},
+{n:"よだれ鶏",g:"中",p:"鶏",t:25,c:470,k:["夜"],ing:["鶏むね肉 350g","きゅうり 1本","長ねぎ 1/2本"],sea:["醤油","酢","ラー油","ごま油","にんにく","白ごま"]},
+{n:"鶏と大根のこっくり煮",g:"和",p:"鶏",t:40,c:430,k:["夜"],hv:1,ing:["鶏もも肉 300g","大根 1/2本","ゆで卵 2個"],sea:["醤油","みりん","酒","砂糖"]},
+{n:"手羽元のさっぱり煮",g:"和",p:"鶏",t:40,c:470,k:["夜"],hv:1,ing:["手羽元 8本","ゆで卵 2個","ブロッコリー 1/2株"],sea:["酢","醤油","みりん","にんにく"]},
+{n:"タンドリーチキン",g:"エス",p:"鶏",t:30,c:530,k:["夜"],ing:["鶏もも肉 350g","ヨーグルト 100g","パプリカ 1個"],sea:["カレー粉","ケチャップ","にんにく","塩"]},
+{n:"鶏むねの香味だれステーキ",g:"和",p:"鶏",t:22,c:400,k:["夜"],ing:["鶏むね肉 350g","長ねぎ 1本","水菜 1/2袋"],sea:["醤油","酢","ごま油","砂糖"]},
+
+{n:"豚の生姜焼き",g:"和",p:"豚",t:20,c:540,k:["夜"],ing:["豚ロース薄切り 300g","玉ねぎ 1個","キャベツ 1/4個"],sea:["醤油","みりん","酒","しょうが"]},
+{n:"豚バラ大根",g:"和",p:"豚",t:35,c:480,k:["夜"],ing:["豚バラ薄切り 250g","大根 1/2本","青ねぎ 少々"],sea:["醤油","みりん","酒","砂糖","顆粒だし"]},
+{n:"回鍋肉",g:"中",p:"豚",t:25,c:520,k:["夜"],ing:["豚バラ薄切り 250g","キャベツ 1/3個","ピーマン 3個"],sea:["甜麺醤","豆板醤","醤油","にんにく"]},
+{n:"豚こまとキャベツの塩だれ炒め",g:"中",p:"豚",t:15,c:390,k:["夜","昼"],ing:["豚こま切れ 250g","キャベツ 1/3個","にんじん 1/2本"],sea:["鶏がらスープの素","ごま油","にんにく","塩"]},
+{n:"とんかつ",g:"和",p:"豚",t:35,c:660,k:["夜"],hv:1,ing:["豚ロース厚切り 2枚","卵 1個","キャベツ 1/4個","パン粉 1袋"],sea:["小麦粉","塩","こしょう","揚げ油","ソース"]},
+{n:"肉じゃが",g:"和",p:"豚",t:40,c:490,k:["夜"],hv:1,ing:["豚こま切れ 200g","じゃがいも 3個","にんじん 1本","玉ねぎ 1個","糸こんにゃく 1袋"],sea:["醤油","みりん","砂糖","顆粒だし"]},
+{n:"豚キムチ",g:"韓",p:"豚",t:15,c:450,k:["夜","昼"],ing:["豚バラ薄切り 250g","キムチ 200g","にら 1/2束"],sea:["ごま油","醤油"]},
+{n:"豚肉と白菜のミルフィーユ鍋",g:"和",p:"豚",t:30,c:560,k:["夜"],ing:["豚バラ薄切り 300g","白菜 1/4個","えのき 1袋","豆腐 1丁"],sea:["顆粒だし","ポン酢"]},
+{n:"豚こま団子の甘酢あん",g:"中",p:"豚",t:28,c:430,k:["夜"],ing:["豚こま切れ 300g","ピーマン 2個","玉ねぎ 1/2個"],sea:["酢","ケチャップ","砂糖","片栗粉"]},
+{n:"ポークピカタ",g:"洋",p:"豚",t:22,c:520,k:["夜"],ing:["豚ロース薄切り 250g","卵 2個","粉チーズ 適量","ベビーリーフ 1袋"],sea:["小麦粉","塩","こしょう","オリーブオイル"]},
+
+{n:"ふんわりハンバーグ",g:"洋",p:"ひき",t:35,c:590,k:["夜"],hv:1,ing:["合いびき肉 300g","玉ねぎ 1個","卵 1個","牛乳 50ml","パン粉 1/2袋","ブロッコリー 1/2株"],sea:["ケチャップ","ウスターソース","塩","こしょう"]},
+{n:"麻婆豆腐",g:"中",p:"ひき",t:20,c:430,k:["夜","昼"],ing:["豚ひき肉 200g","豆腐 1丁","長ねぎ 1本","ご飯 2膳分"],sea:["豆板醤","甜麺醤","鶏がらスープの素","片栗粉","にんにく"]},
+{n:"ピーマンの肉詰め",g:"洋",p:"ひき",t:30,c:470,k:["夜"],ing:["合いびき肉 250g","ピーマン 5個","玉ねぎ 1/2個","パン粉 少々"],sea:["ケチャップ","ソース","塩","こしょう"]},
+{n:"キーマカレー",g:"エス",p:"ひき",t:30,c:480,k:["夜","昼"],ing:["合いびき肉 250g","玉ねぎ 1個","にんじん 1/2本","トマト缶 1缶","卵 2個","ご飯 2膳分"],sea:["カレー粉","カレールー","にんにく","しょうが"]},
+{n:"手づくり餃子",g:"中",p:"ひき",t:50,c:520,k:["夜"],hv:1,ing:["豚ひき肉 250g","キャベツ 1/4個","にら 1/2束","餃子の皮 1袋"],sea:["醤油","ごま油","にんにく","しょうが","酢"]},
+{n:"なすとひき肉のはさみ焼き",g:"和",p:"ひき",t:30,c:440,k:["夜"],ing:["豚ひき肉 200g","なす 3本","青じそ 5枚"],sea:["醤油","みりん","片栗粉","砂糖"]},
+{n:"ロールキャベツ",g:"洋",p:"ひき",t:50,c:560,k:["夜"],hv:1,ing:["合いびき肉 250g","キャベツ 8枚","玉ねぎ 1/2個","トマト缶 1缶"],sea:["コンソメ","塩","こしょう"]},
+
+{n:"牛丼",g:"和",p:"牛",t:20,c:540,k:["夜","昼"],ing:["牛切り落とし 250g","玉ねぎ 1個","紅しょうが 少々","ご飯 2膳分"],sea:["醤油","みりん","酒","砂糖","顆粒だし"]},
+{n:"青椒肉絲",g:"中",p:"牛",t:25,c:640,k:["夜"],ing:["牛切り落とし 250g","ピーマン 4個","たけのこ水煮 1袋"],sea:["オイスターソース","醤油","酒","片栗粉"]},
+{n:"すき焼き風煮",g:"和",p:"牛",t:25,c:690,k:["夜"],ing:["牛切り落とし 250g","焼き豆腐 1丁","長ねぎ 1本","しらたき 1袋","春菊 1袋","卵 2個"],sea:["醤油","みりん","砂糖","酒"]},
+
+{n:"鮭のムニエル",g:"洋",p:"魚",t:20,c:540,k:["夜"],ing:["生鮭 2切れ","しめじ 1パック","レモン 1/2個","ベビーリーフ 1袋"],sea:["バター","小麦粉","塩","こしょう","醤油"]},
+{n:"さばの味噌煮",g:"和",p:"魚",t:25,c:440,k:["夜"],ing:["さば 2切れ","長ねぎ 1本","しょうが 1かけ"],sea:["味噌","砂糖","酒","みりん"]},
+{n:"ぶりの照り焼き",g:"和",p:"魚",t:20,c:580,k:["夜"],ing:["ぶり 2切れ","ししとう 6本","大根 1/4本"],sea:["醤油","みりん","酒","砂糖"]},
+{n:"鮭のちゃんちゃん焼き",g:"和",p:"魚",t:28,c:590,k:["夜"],ing:["生鮭 2切れ","キャベツ 1/4個","玉ねぎ 1/2個","にんじん 1/3本","しめじ 1パック"],sea:["味噌","みりん","バター","砂糖"]},
+{n:"さんまの塩焼き",g:"和",p:"魚",t:20,c:420,k:["夜"],ing:["さんま 2尾","大根 1/3本","すだち 1個"],sea:["塩","醤油"]},
+{n:"あじフライ",g:"和",p:"魚",t:35,c:490,k:["夜"],hv:1,ing:["あじ開き 4枚","卵 1個","キャベツ 1/4個","パン粉 1袋"],sea:["小麦粉","揚げ油","ソース"]},
+{n:"たらのホイル焼き",g:"洋",p:"魚",t:25,c:490,k:["夜"],ing:["たら 2切れ","しめじ 1パック","玉ねぎ 1/2個","レモン 1/2個"],sea:["バター","塩","こしょう","酒"]},
+{n:"えびチリ",g:"中",p:"魚",t:25,c:660,k:["夜"],ing:["むきえび 250g","長ねぎ 1本","卵 1個"],sea:["ケチャップ","豆板醤","にんにく","片栗粉","鶏がらスープの素"]},
+{n:"まぐろの漬け丼",g:"和",p:"魚",t:15,c:760,k:["夜","昼"],ing:["まぐろ刺身 200g","大葉 5枚","きざみのり 少々","ご飯 2膳分"],sea:["醤油","みりん","わさび","白ごま"]},
+{n:"いわしの梅煮",g:"和",p:"魚",t:30,c:390,k:["夜"],ing:["いわし 4尾","梅干し 3個","しょうが 1かけ"],sea:["醤油","みりん","酒","砂糖"]},
+{n:"さば缶と大根のさっと煮",g:"和",p:"魚",t:25,c:330,k:["夜","昼"],ing:["さば水煮缶 2缶","大根 1/3本","青ねぎ 少々"],sea:["醤油","みりん","しょうが"]},
+{n:"シーフードグラタン",g:"洋",p:"魚",t:40,c:640,k:["夜"],hv:1,ing:["シーフードミックス 250g","玉ねぎ 1個","マカロニ 100g","牛乳 300ml","ピザ用チーズ 100g"],sea:["バター","小麦粉","コンソメ","塩"]},
+{n:"アクアパッツァ",g:"洋",p:"魚",t:30,c:720,k:["夜"],ing:["白身魚 2切れ","あさり 200g","ミニトマト 1パック","にんにく 1片","パセリ 少々"],sea:["オリーブオイル","白ワイン","塩"]},
+
+{n:"ふわとろオムライス",g:"洋",p:"卵",t:25,c:380,k:["夜","昼"],ing:["卵 4個","鶏もも肉 150g","玉ねぎ 1/2個","ご飯 2膳分","マッシュルーム 1パック"],sea:["ケチャップ","バター","塩","こしょう"]},
+{n:"豆腐ハンバーグ",g:"和",p:"豆",t:30,c:400,k:["夜"],ing:["木綿豆腐 1丁","鶏ひき肉 200g","玉ねぎ 1/2個","大根 1/4本"],sea:["醤油","みりん","片栗粉","ポン酢"]},
+{n:"厚揚げと豚こまの甘辛炒め",g:"和",p:"豆",t:15,c:340,k:["夜","昼"],ing:["厚揚げ 2枚","豚こま切れ 150g","小松菜 1袋"],sea:["醤油","みりん","砂糖","しょうが"]},
+{n:"肉豆腐",g:"和",p:"豆",t:25,c:450,k:["夜"],ing:["豆腐 1丁","牛切り落とし 150g","長ねぎ 1本","しらたき 1袋"],sea:["醤油","みりん","砂糖","顆粒だし"]},
+{n:"豆腐チャンプルー",g:"和",p:"豆",t:20,c:380,k:["夜","昼"],ing:["木綿豆腐 1丁","豚こま切れ 150g","もやし 1袋","卵 2個","にら 1/2束"],sea:["醤油","かつお節","ごま油","塩"]},
+{n:"卵と豚こまのふんわり中華炒め",g:"中",p:"卵",t:18,c:400,k:["夜","昼"],ing:["卵 4個","豚こま切れ 150g","きくらげ 少々","チンゲン菜 2株"],sea:["鶏がらスープの素","ごま油","酒","塩"]},
+
+{n:"野菜たっぷりポトフ",g:"洋",p:"野菜",t:40,c:450,k:["夜"],hv:1,ing:["ウインナー 6本","じゃがいも 2個","にんじん 1本","玉ねぎ 1個","キャベツ 1/4個"],sea:["コンソメ","塩","こしょう","粒マスタード"]},
+{n:"ラタトゥイユ",g:"洋",p:"野菜",t:35,c:470,k:["夜"],ing:["なす 2本","ズッキーニ 1本","パプリカ 1個","玉ねぎ 1個","トマト缶 1缶","ベーコン 60g"],sea:["オリーブオイル","にんにく","コンソメ","塩"]},
+
+{n:"ナポリタン",g:"洋",p:"麺",t:20,c:340,k:["昼","夜"],ing:["スパゲッティ 200g","ウインナー 4本","ピーマン 2個","玉ねぎ 1/2個","マッシュルーム 1パック"],sea:["ケチャップ","バター","粉チーズ","塩"]},
+{n:"ペペロンチーノ",g:"洋",p:"麺",t:15,c:280,k:["昼"],ing:["スパゲッティ 200g","にんにく 2片","唐辛子 1本","パセリ 少々"],sea:["オリーブオイル","塩"]},
+{n:"カルボナーラ",g:"洋",p:"麺",t:20,c:450,k:["昼","夜"],ing:["スパゲッティ 200g","ベーコン 80g","卵 3個","粉チーズ 40g"],sea:["黒こしょう","オリーブオイル","塩"]},
+{n:"ミートソースパスタ",g:"洋",p:"麺",t:35,c:490,k:["昼","夜"],hv:1,ing:["スパゲッティ 200g","合いびき肉 200g","玉ねぎ 1個","トマト缶 1缶","にんじん 1/2本"],sea:["にんにく","コンソメ","塩","オリーブオイル"]},
+{n:"トマトクリームパスタ",g:"洋",p:"麺",t:22,c:470,k:["昼","夜"],ing:["スパゲッティ 200g","ベーコン 60g","トマト缶 1缶","生クリーム 100ml","ほうれん草 1/2袋"],sea:["にんにく","コンソメ","塩"]},
+{n:"明太子パスタ",g:"和",p:"麺",t:15,c:480,k:["昼"],ing:["スパゲッティ 200g","明太子 2腹","大葉 5枚","きざみのり 少々"],sea:["バター","醤油"]},
+{n:"ソース焼きそば",g:"和",p:"麺",t:15,c:360,k:["昼","夜"],ing:["焼きそば麺 2玉","豚こま切れ 150g","キャベツ 1/4個","もやし 1袋"],sea:["ソース","青のり","かつお節"]},
+{n:"冷やし中華",g:"中",p:"麺",t:20,c:420,k:["昼"],ing:["中華麺 2玉","きゅうり 1本","ハム 4枚","卵 2個","トマト 1個"],sea:["醤油","酢","砂糖","ごま油"]},
+{n:"焼きうどん",g:"和",p:"麺",t:15,c:320,k:["昼","夜"],ing:["ゆでうどん 2玉","豚こま切れ 150g","キャベツ 1/4個","にんじん 1/3本"],sea:["醤油","ソース","かつお節"]},
+{n:"釜玉うどん",g:"和",p:"麺",t:10,c:230,k:["昼"],ing:["ゆでうどん 2玉","卵 2個","青ねぎ 少々","かつお節 少々"],sea:["めんつゆ","醤油"]},
+{n:"野菜たっぷり塩ラーメン",g:"中",p:"麺",t:20,c:380,k:["昼"],ing:["中華麺 2玉","もやし 1袋","豚こま切れ 100g","コーン缶 1缶","青ねぎ 少々"],sea:["鶏がらスープの素","ごま油","塩"]},
+{n:"お好み焼き",g:"和",p:"粉",t:30,c:450,k:["昼","夜"],ing:["お好み焼き粉 200g","キャベツ 1/2個","豚バラ薄切り 150g","卵 2個","青のり 少々"],sea:["ソース","マヨネーズ","かつお節"]},
+
+{n:"パラパラチャーハン",g:"中",p:"卵",t:15,c:330,k:["昼"],carb:1,ing:["ご飯 2膳分","卵 3個","焼き豚 100g","長ねぎ 1本"],sea:["鶏がらスープの素","醤油","ごま油","こしょう"]},
+{n:"おうちカレー",g:"エス",p:"豚",t:45,c:560,k:["夜"],hv:1,ing:["豚こま切れ 250g","じゃがいも 3個","にんじん 1本","玉ねぎ 2個","ご飯 2膳分","福神漬け 1袋"],sea:["カレールー","にんにく","しょうが"]},
+{n:"ハヤシライス",g:"洋",p:"牛",t:40,c:620,k:["夜"],hv:1,ing:["牛切り落とし 250g","玉ねぎ 2個","マッシュルーム 1パック","ご飯 2膳分","ハヤシルー 1箱"],sea:["ケチャップ","バター","赤ワイン"]},
+{n:"ビビンバ丼",g:"韓",p:"ひき",t:25,c:480,k:["夜","昼"],ing:["牛ひき肉 200g","もやし 1袋","ほうれん草 1袋","にんじん 1/2本","卵 2個","ご飯 2膳分"],sea:["コチュジャン","ごま油","醤油","にんにく","白ごま"]},
+{n:"タコライス",g:"エス",p:"ひき",t:22,c:470,k:["夜","昼"],ing:["合いびき肉 250g","レタス 1/4個","トマト 1個","ピザ用チーズ 60g","ご飯 2膳分"],sea:["ケチャップ","チリパウダー","ソース","にんにく"]},
+{n:"中華丼",g:"中",p:"豚",t:25,c:470,k:["夜","昼"],ing:["豚こま切れ 180g","白菜 1/6個","にんじん 1/3本","うずら卵 1袋","シーフードミックス 100g","ご飯 2膳分"],sea:["鶏がらスープの素","オイスターソース","片栗粉","ごま油"]},
+{n:"天津飯",g:"中",p:"卵",t:20,c:380,k:["昼","夜"],ing:["卵 4個","かにかま 1パック","長ねぎ 1/2本","ご飯 2膳分"],sea:["鶏がらスープの素","酢","醤油","片栗粉","砂糖"]},
+
+{n:"鶏だんご鍋",g:"和",p:"鶏",t:30,c:540,k:["夜"],ing:["鶏ひき肉 300g","白菜 1/4個","えのき 1袋","豆腐 1丁","長ねぎ 1本"],sea:["顆粒だし","醤油","しょうが","ポン酢"]},
+{n:"キムチ鍋",g:"韓",p:"豚",t:25,c:590,k:["夜"],ing:["豚バラ薄切り 250g","キムチ 250g","豆腐 1丁","にら 1束","もやし 1袋"],sea:["味噌","鶏がらスープの素","ごま油","にんにく"]},
+{n:"トマト鍋",g:"洋",p:"鶏",t:30,c:600,k:["夜"],ing:["鶏もも肉 250g","トマト缶 1缶","キャベツ 1/4個","ウインナー 4本","しめじ 1パック"],sea:["コンソメ","にんにく","粉チーズ","塩"]}
+];
+
+const SIDE = [
+{n:"ほうれん草のごま和え",g:["和"],t:10,c:150,ing:["ほうれん草 1袋"],sea:["白ごま","醤油","砂糖"]},
+{n:"冷奴とみょうが",g:["和"],t:3,c:110,ing:["絹豆腐 1丁","みょうが 1個"],sea:["醤油","かつお節"]},
+{n:"きゅうりとわかめの酢の物",g:["和"],t:10,c:130,ing:["きゅうり 1本","乾燥わかめ 少々"],sea:["酢","砂糖","醤油"]},
+{n:"ポテトサラダ",g:["和","洋"],t:20,c:190,ing:["じゃがいも 2個","きゅうり 1本","ハム 3枚"],sea:["マヨネーズ","塩","こしょう"]},
+{n:"キャベツの浅漬け",g:["和"],t:8,c:100,ing:["キャベツ 1/6個","塩昆布 少々"],sea:["ごま油","塩"]},
+{n:"トマトとモッツァレラのカプレーゼ",g:["洋"],t:6,c:290,ing:["トマト 1個","モッツァレラ 1個","バジル 少々"],sea:["オリーブオイル","塩"]},
+{n:"なすの煮びたし",g:["和"],t:15,c:160,ing:["なす 2本","青ねぎ 少々"],sea:["めんつゆ","しょうが"]},
+{n:"ブロッコリーのおかか和え",g:["和"],t:10,c:170,ing:["ブロッコリー 1/2株"],sea:["かつお節","醤油"]},
+{n:"大根と油揚げのみそ汁",g:["和"],t:12,c:120,ing:["大根 1/4本","油揚げ 1枚"],sea:["味噌","顆粒だし"]},
+{n:"豆腐とねぎのみそ汁",g:["和"],t:10,c:110,ing:["絹豆腐 1/2丁","青ねぎ 少々"],sea:["味噌","顆粒だし"]},
+{n:"なめこのみそ汁",g:["和"],t:10,c:130,ing:["なめこ 1袋","絹豆腐 1/2丁"],sea:["味噌","顆粒だし"]},
+{n:"コーンスープ",g:["洋"],t:10,c:140,ing:["コーンクリーム缶 1缶","牛乳 200ml"],sea:["コンソメ","塩","こしょう"]},
+{n:"春雨サラダ",g:["中"],t:15,c:160,ing:["春雨 60g","きゅうり 1本","ハム 3枚"],sea:["酢","醤油","ごま油","砂糖"]},
+{n:"きんぴらごぼう",g:["和"],t:18,c:150,ing:["ごぼう 1本","にんじん 1/2本"],sea:["醤油","みりん","ごま油","唐辛子"]},
+{n:"切り干し大根の煮物",g:["和"],t:20,c:140,ing:["切り干し大根 30g","にんじん 1/3本","油揚げ 1枚"],sea:["醤油","みりん","顆粒だし"]},
+{n:"もやしのナムル",g:["韓"],t:8,c:90,ing:["もやし 1袋"],sea:["ごま油","鶏がらスープの素","にんにく","白ごま"]},
+{n:"わかめと卵のスープ",g:["中","韓"],t:8,c:100,ing:["乾燥わかめ 少々","卵 1個","青ねぎ 少々"],sea:["鶏がらスープの素","ごま油","塩"]},
+{n:"グリーンサラダ",g:["洋","和"],t:6,c:160,ing:["ベビーリーフ 1袋","ミニトマト 1/2パック"],sea:["ドレッシング"]},
+{n:"枝豆",g:["和"],t:8,c:150,ing:["冷凍枝豆 1袋"],sea:["塩"]},
+{n:"かぼちゃの煮物",g:["和"],t:20,c:180,ing:["かぼちゃ 1/4個"],sea:["醤油","みりん","砂糖","顆粒だし"]},
+{n:"ひじきの煮物",g:["和"],t:20,c:160,ing:["乾燥ひじき 20g","にんじん 1/3本","大豆水煮 1袋"],sea:["醤油","みりん","砂糖"]},
+{n:"アボカドとトマトのサラダ",g:["洋","エス"],t:8,c:270,ing:["アボカド 1個","トマト 1個"],sea:["レモン汁","オリーブオイル","塩"]},
+{n:"チョレギサラダ",g:["韓"],t:8,c:180,ing:["サニーレタス 1/2個","きざみのり 少々"],sea:["ごま油","醤油","酢","白ごま"]},
+{n:"卵スープ",g:["中"],t:7,c:90,ing:["卵 1個","長ねぎ 少々"],sea:["鶏がらスープの素","片栗粉","塩"]},
+{n:"じゃがバター",g:["洋"],t:15,c:120,ing:["じゃがいも 2個"],sea:["バター","塩","醤油"]},
+{n:"温野菜のマヨディップ",g:["洋"],t:12,c:230,ing:["ブロッコリー 1/2株","にんじん 1/2本","じゃがいも 1個"],sea:["マヨネーズ","味噌","塩"]}
+];
+
+const FROZEN = [
+{n:"冷凍餃子＋ごはん＋わかめスープ",c:640},
+{n:"冷凍チャーハン＋春巻き",c:600},
+{n:"冷凍パスタ2種＋カットサラダ",c:720},
+{n:"冷凍うどん＋冷凍かき揚げ",c:540},
+{n:"冷凍ピザ＋カットサラダ",c:800},
+{n:"冷凍からあげ＋ごはん＋みそ汁",c:680},
+{n:"冷凍ハンバーグ＋ポテト＋スープ",c:740},
+{n:"冷凍焼きおにぎり＋豚汁",c:560},
+{n:"冷凍ラーメン＋冷凍餃子",c:700},
+{n:"冷凍たこ焼き＋冷凍からあげ",c:580}
+];
+
+/* 外食はお店を提案しない。枠と予算のめやすだけ確保して、行き先はふたりで決める。 */
+const OUT_LABEL = "外食";
+
+const QUICK = ["玉ねぎ","にんじん","じゃがいも","キャベツ","白菜","もやし","長ねぎ","なす","ピーマン","トマト",
+"きゅうり","大根","ほうれん草","小松菜","ブロッコリー","しめじ","えのき","鶏もも肉","鶏むね肉","鶏ひき肉",
+"豚こま切れ","豚バラ薄切り","豚ロース薄切り","合いびき肉","牛切り落とし","生鮭","さば","むきえび","卵","豆腐",
+"厚揚げ","納豆","ベーコン","ウインナー","ピザ用チーズ","牛乳","キムチ","ツナ缶","さば水煮缶","トマト缶"];
+
+/* 同じものとみなす言い換え */
+const ALIAS = {
+  "豚肉":["豚こま切れ","豚バラ薄切り","豚ロース薄切り","豚ロース厚切り","豚ひき肉"],
+  "鶏肉":["鶏もも肉","鶏むね肉","鶏ひき肉","手羽元"],
+  "牛肉":["牛切り落とし","牛ひき肉"],
+  "ひき肉":["合いびき肉","豚ひき肉","鶏ひき肉","牛ひき肉"],
+  "きのこ":["しめじ","えのき","まいたけ","エリンギ","しいたけ","マッシュルーム","なめこ"],
+  "魚":["生鮭","さば","ぶり","たら","あじ開き","さんま","いわし","まぐろ刺身","白身魚"],
+  "ねぎ":["長ねぎ","青ねぎ"],
+  "葉物":["ほうれん草","小松菜","チンゲン菜","水菜","春菊"],
+  "豆腐":["絹豆腐","木綿豆腐","焼き豆腐"],
+  "チーズ":["ピザ用チーズ","粉チーズ","モッツァレラ"],
+  "レタス":["サニーレタス","ベビーリーフ"],
+  "トマト":["ミニトマト","トマト缶"]
+};
+
+/* 売り場わけ。上から順にあてはめる */
+const DRY = ["切り干し大根","乾燥わかめ","乾燥ひじき","塩昆布","きざみのり","かつお節","大豆水煮",
+  "たけのこ水煮","紅しょうが","福神漬け","梅干し","唐辛子"];
+const AISLE = [
+ ["青果",["玉ねぎ","じゃがいも","にんじん","キャベツ","白菜","なす","ピーマン","パプリカ","トマト","きゅうり","大根","ねぎ","もやし","ほうれん草","小松菜","チンゲン菜","水菜","春菊","ブロッコリー","レタス","ベビーリーフ","しめじ","えのき","まいたけ","エリンギ","しいたけ","マッシュルーム","なめこ","アボカド","レモン","すだち","かぼちゃ","ごぼう","れんこん","にら","豆苗","ズッキーニ","オクラ","さつまいも","大葉","青じそ","みょうが","バジル","パセリ","絹さや","ししとう","たけのこ","枝豆","にんにく","しょうが","りんご","バナナ","いちご","みかん","ぶどう","キウイ","オレンジ","ゆず"]],
+ ["鮮魚",["鮭","さば","ぶり","たら","あじ","いわし","さんま","まぐろ","えび","いか","たこ","あさり","シーフード","明太子","たらこ","かにかま","白身魚"]],
+ ["精肉",["鶏","豚","牛","ひき肉","びき肉","ベーコン","ウインナー","ハム","手羽"]],
+ ["卵・乳製品",["卵","牛乳","バター","チーズ","モッツァレラ","生クリーム","ヨーグルト"]],
+ ["豆腐・大豆",["豆腐","厚揚げ","油揚げ","納豆","豆乳"]],
+ ["主食・麺",["スパゲッティ","うどん","そば","中華麺","焼きそば麺","ご飯","米","マカロニ","餃子の皮","お好み焼き粉","パン粉","春雨"]],
+ ["その他（乾物・缶詰・冷凍）",[]]
+];
+/* 「牛乳」が精肉に落ちないように、あてはまるキーワードのうち長いほうを採る */
+const AISLE_KEYS = (()=>{
+  const a=[];
+  AISLE.forEach(([,keys],i)=>keys.forEach(k=>a.push({k,i})));
+  return a.sort((x,y)=>y.k.length-x.k.length);
+})();
+
+/* ============================ 状態 ============================ */
+const DAYS=["月","火","水","木","金","土","日"];
+const KEY="futarigohan.v1";
+const DEFAULT_SCHEDULE=[
+  ["none","cook"],["none","frozen"],["none","cook"],["none","out"],["none","cook"],
+  ["cook","cook"],["cook","cook"]
+];
+const blank=()=>({
+  have:[], want:[], ng:[], budget:8000, frozenCost:640, outCost:3000,
+  schedule:JSON.parse(JSON.stringify(DEFAULT_SCHEDULE)),
+  favs:[], requests:[], custom:[], weeks:{}
+});
+let state = blank();
+try{
+  const raw = localStorage.getItem(KEY);
+  if(raw){ const p=JSON.parse(raw); state = Object.assign(blank(), p);
+    if(!Array.isArray(state.schedule)||state.schedule.length!==7) state.schedule=JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+    ["have","want","ng","favs","requests","custom"].forEach(k=>{ if(!Array.isArray(state[k])) state[k]=[]; }); }
+}catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+
+function mondayOf(d){ const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const w=(x.getDay()+6)%7; x.setDate(x.getDate()-w); return x; }
+function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+let cursor = mondayOf(new Date());
+const weekKey = ()=> ymd(cursor);
+const curWeek = ()=> state.weeks[weekKey()] || null;
+
+/* ============================ 食材のマッチング ============================ */
+function ingName(s){ const i=s.lastIndexOf(" "); return i<0? s : s.slice(0,i); }
+function tokens(name){
+  const t=new Set([name]);
+  for(const [k,list] of Object.entries(ALIAS)){
+    if(name===k) list.forEach(v=>t.add(v));
+    if(list.includes(name)) t.add(k);
+  }
+  return t;
+}
+function matches(userItem, ingredientName){
+  if(userItem===ingredientName) return true;
+  const a=tokens(userItem), b=tokens(ingredientName);
+  for(const x of a){ for(const y of b){
+    if(x===y) return true;
+    if(x.length>=2 && y.includes(x)) return true;
+    if(y.length>=2 && x.includes(y)) return true;
+  }}
+  return false;
+}
+/* 「もう持っている」の判定は、献立を選ぶときより厳しくする。
+   トマトを持っていてもトマト缶は買わないといけないので。 */
+function owns(userItem, ingredientName){
+  if(userItem===ingredientName) return true;
+  if(userItem.length>=2 && ingredientName.endsWith(userItem)) return true;
+  if(ingredientName.length>=2 && userItem.endsWith(ingredientName)) return true;
+  return false;
+}
+function ownedAny(ingredientName){
+  return state.have.some(u=>owns(u,ingredientName)) || state.want.some(u=>owns(u,ingredientName));
+}
+function countHits(recipe, list){
+  let n=0;
+  for(const u of list) if(recipe.ing.some(g=>matches(u, ingName(g)))) n++;
+  return n;
+}
+function hasNG(recipe){
+  return state.ng.some(u=> recipe.ing.some(g=>matches(u, ingName(g))));
+}
+
+/* ============================ 献立づくり ============================ */
+function slotList(){
+  const out=[];
+  for(let d=0; d<7; d++){
+    const [lunch,dinner]=state.schedule[d];
+    if(lunch!=="none") out.push({d, meal:"昼", mode:lunch});
+    if(dinner!=="none") out.push({d, meal:"夜", mode:dinner});
+  }
+  return out;
+}
+function timeLimit(s){
+  if(s.meal==="昼") return 25;
+  return (s.d>=5) ? 70 : 35;
+}
+/* 麺・粉もの・チャーハン系。これだけで一食が終わるものは週に何度も続かないようにする */
+const isCarb = r => r.carb===1 || r.p==="麺" || r.p==="粉";
+
+function pickSide(main, usedSides){
+  const used = usedSides || new Set();
+  const mainIng = new Set(main.ing.map(ingName));
+  const pool = SIDE.filter(s=>!used.has(s.n) && !state.ng.some(u=>s.ing.some(g=>matches(u, ingName(g)))));
+  if(!pool.length) return null;
+  const scored = pool.map(s=>{
+    let sc = (s.g.includes(main.g)?8:0) + countHits(s, state.have)*4 + Math.random()*7;
+    if(isCarb(main)) sc += (s.t<=10?5:0);
+    if(main.t>=35) sc += (s.t<=10?6:0);
+    // 主菜と同じ材料ばかりにならないように
+    if(s.ing.some(g=>mainIng.has(ingName(g)))) sc -= 9;
+    return {s, sc};
+  }).sort((a,b)=>b.sc-a.sc);
+  return scored[0].s;
+}
+
+/* じぶんで登録したレシピも合わせた全レシピ */
+const allMain = ()=> MAIN.concat(state.custom||[]);
+const findMain = n => allMain().find(m=>m.n===n) || null;
+const findSide = n => SIDE.find(s=>s.n===n) || null;
+
+const MAX_CARB = 2;   // 麺・粉ものは一週間に2回まで
+
+function buildPlan(keepPinned){
+  const POOL = allMain();
+  const prevKey = ymd(addDays(cursor,-7));
+  const lastWeek = state.weeks[prevKey];
+  const lastNames = new Set();
+  if(lastWeek) Object.values(lastWeek.slots||{}).forEach(v=>{ if(v.recipe) lastNames.add(v.recipe); });
+
+  const old = keepPinned ? (curWeek()?.slots || {}) : {};
+  const list = slotList();
+  const slots = {};
+  const usedNames=new Set(), usedProtein={}, usedGenre={}, usedSides=new Set();
+  const dayCarb={};
+  let carbCount=0;
+  const wantPool = state.want.slice();
+  const avgCost = POOL.reduce((a,r)=>a+r.c,0)/POOL.length;
+
+  const register=(s,r,side)=>{
+    usedNames.add(r.n);
+    usedProtein[r.p]=(usedProtein[r.p]||0)+1;
+    usedGenre[r.g]=(usedGenre[r.g]||0)+1;
+    if(isCarb(r)){ carbCount++; dayCarb[s.d]=true; }
+    if(side) usedSides.add(side.n);
+    for(let i=wantPool.length-1;i>=0;i--)
+      if(r.ing.some(g=>matches(wantPool[i], ingName(g)))) wantPool.splice(i,1);
+  };
+
+  // 1) ピン留めした枠はそのまま
+  for(const s of list){
+    const id=s.d+"-"+s.meal, keep=old[id];
+    if(!keep || !keep.pinned) continue;
+    slots[id]=Object.assign({},keep);
+    const r=findMain(keep.recipe);
+    if(r) register(s, r, findSide(keep.side));
+    else if(keep.recipe) usedNames.add(keep.recipe);
+  }
+
+  // 2) 「つくりたい料理」を、早い自炊の枠から順に置く
+  for(const name of (state.requests||[])){
+    if(usedNames.has(name)) continue;
+    const r=findMain(name); if(!r) continue;
+    const target = list.find(s=> s.mode==="cook" && !slots[s.d+"-"+s.meal] && r.k.includes(s.meal));
+    if(!target) continue;
+    const id=target.d+"-"+target.meal;
+    const side = (target.meal==="昼" && isCarb(r)) ? null : pickSide(r, usedSides);
+    slots[id]={mode:"cook", recipe:r.n, side:side?side.n:null, cost:r.c+(side?side.c:0), req:true};
+    register(target, r, side);
+  }
+
+  // 3) 残りをうめる。自炊1回あたりに使えるお金から、選ぶ値段を寄せる
+  const nCook = list.filter(s=>s.mode==="cook").length;
+  const nFroz = list.filter(s=>s.mode==="frozen").length;
+  const nOut  = list.filter(s=>s.mode==="out").length;
+  const reserved = nFroz*state.frozenCost + nOut*state.outCost;
+  const perCook = nCook>0 ? (state.budget - reserved)/nCook : avgCost;
+  const pressure = Math.max(-1.4, Math.min(1.4, (avgCost - perCook)/180));
+
+  let prevP=null, prevG=null;
+  for(const s of list){
+    const id = s.d+"-"+s.meal;
+    if(slots[id]){
+      const r=findMain(slots[id].recipe);
+      if(r){ prevP=r.p; prevG=r.g; }
+      continue;
+    }
+    if(s.mode==="frozen"){
+      const f = FROZEN[Math.floor(Math.random()*FROZEN.length)];
+      slots[id]={mode:"frozen", recipe:f.n, cost:state.frozenCost}; continue;
+    }
+    if(s.mode==="out"){
+      slots[id]={mode:"out", recipe:OUT_LABEL, cost:state.outCost}; continue;
+    }
+    const r = chooseMain(s, {POOL, usedNames, usedProtein, usedGenre, wantPool, prevP, prevG,
+      lastNames, pressure, avgCost, carbCount, dayCarb:!!dayCarb[s.d]});
+    if(!r) continue;
+    const side = (s.meal==="昼" && isCarb(r)) ? null : pickSide(r, usedSides);
+    slots[id]={mode:"cook", recipe:r.n, side:side?side.n:null, cost:r.c+(side?side.c:0)};
+    register(s, r, side);
+    prevP=r.p; prevG=r.g;
+  }
+  state.weeks[weekKey()] = { slots, checked:(keepPinned && curWeek()) ? (curWeek().checked||{}) : {} };
+  trimBudget();
+  save();
+}
+
+function chooseMain(slot, ctx){
+  const lim = timeLimit(slot);
+  const cands=[];
+  for(const r of (ctx.POOL||allMain())){
+    if(!r.k.includes(slot.meal)) continue;
+    if(ctx.usedNames.has(r.n)) continue;
+    if(hasNG(r)) continue;
+    if(isCarb(r) && (ctx.carbCount||0) >= MAX_CARB) continue;
+    let sc = 0;
+    sc += countHits(r, ctx.wantPool) * 16;
+    sc += countHits(r, state.have) * 6;
+    if(state.favs.includes(r.n)) sc += 9;
+    if(r.custom) sc += 5;
+    if(ctx.lastNames.has(r.n)) sc -= 22;
+    if(r.p===ctx.prevP) sc -= 30;
+    sc -= (ctx.usedProtein[r.p]||0) * 14;
+    if(r.g===ctx.prevG) sc -= 12;
+    sc -= (ctx.usedGenre[r.g]||0) * 6;
+    if(isCarb(r)){ sc -= (ctx.carbCount||0)*16; if(ctx.dayCarb) sc -= 45; }
+    if(r.t>lim) sc -= (r.t-lim)*0.9;
+    if(r.hv && slot.d<5 && slot.meal==="夜") sc -= 7;
+    if(r.hv && slot.d>=5) sc += 6;
+    if(slot.meal==="昼" && r.t<=20) sc += 6;
+    sc += ((ctx.avgCost - r.c)/60) * ctx.pressure;
+    sc += Math.random()*8;
+    cands.push({r, sc});
+  }
+  if(!cands.length) return null;
+  cands.sort((a,b)=>b.sc-a.sc);
+  return cands[0].r;
+}
+
+/* 予算オーバーなら、高い自炊の枠を安いものに差しかえる。
+   ピン留めと「つくりたい料理」は動かさない。 */
+function trimBudget(){
+  const w=curWeek(); if(!w) return;
+  for(let pass=0; pass<6; pass++){
+    if(totalCost() <= state.budget) return;
+    const entries = Object.entries(w.slots)
+      .filter(([id,v])=>v.mode==="cook" && !v.pinned && !v.req)
+      .sort((a,b)=>b[1].cost-a[1].cost);
+    if(!entries.length) return;
+    const [id,v]=entries[0];
+    const meal=id.split("-")[1];
+    const used=new Set(Object.values(w.slots).map(x=>x.recipe));
+    const usedSides=new Set(Object.values(w.slots).map(x=>x.side).filter(Boolean));
+    const carbs=Object.values(w.slots).filter(x=>{const r=findMain(x.recipe); return r&&isCarb(r);}).length;
+    const cheaper = allMain().filter(r=>r.k.includes(meal) && !used.has(r.n) && !hasNG(r) && r.c < v.cost-90
+        && !(isCarb(r) && carbs>=MAX_CARB))
+      .sort((a,b)=> (countHits(b,state.want)*140+countHits(b,state.have)*40-b.c)
+                  - (countHits(a,state.want)*140+countHits(a,state.have)*40-a.c));
+    if(!cheaper.length) return;
+    const r=cheaper[0];
+    usedSides.delete(v.side);
+    const side=pickSide(r, usedSides);
+    w.slots[id]={mode:"cook", recipe:r.n, side:side?side.n:null, cost:r.c+(side?side.c:0), pinned:false};
+  }
+}
+
+function rerollSlot(id){
+  const w=curWeek(); if(!w) return;
+  const [ds,meal]=id.split("-");
+  const cur=w.slots[id];
+  if(cur.mode==="frozen"){
+    const pool=FROZEN.filter(f=>f.n!==cur.recipe);
+    const f=pool[Math.floor(Math.random()*pool.length)];
+    w.slots[id]={mode:"frozen",recipe:f.n,cost:state.frozenCost,pinned:cur.pinned};
+  } else if(cur.mode==="out"){
+    return; // 外食は行き先を決めないので、変えるものがない
+  } else {
+    const others=Object.entries(w.slots).filter(([k])=>k!==id);
+    const used=new Set(others.map(([,v])=>v.recipe));
+    const usedSides=new Set(others.map(([,v])=>v.side).filter(Boolean));
+    const usedProtein={}, usedGenre={};
+    let carbCount=0, dayCarb=false;
+    others.forEach(([k,v])=>{ if(v.mode!=="cook")return;
+      const r=findMain(v.recipe); if(!r) return;
+      usedProtein[r.p]=(usedProtein[r.p]||0)+1; usedGenre[r.g]=(usedGenre[r.g]||0)+1;
+      if(isCarb(r)){ carbCount++; if(k.split("-")[0]===ds) dayCarb=true; } });
+    const POOL=allMain();
+    const avgCost = POOL.reduce((a,r)=>a+r.c,0)/POOL.length;
+    const r=chooseMain({d:+ds, meal, mode:"cook"},
+      {POOL, usedNames:used, usedProtein, usedGenre, wantPool:state.want, prevP:null, prevG:null,
+       lastNames:new Set(), pressure:0, avgCost, carbCount, dayCarb});
+    if(!r) return;
+    const side = (meal==="昼" && isCarb(r)) ? null : pickSide(r, usedSides);
+    w.slots[id]={mode:"cook",recipe:r.n,side:side?side.n:null,cost:r.c+(side?side.c:0),pinned:cur.pinned};
+  }
+  save(); render();
+}
+
+function totalCost(){
+  const w=curWeek(); if(!w) return 0;
+  return Object.values(w.slots).reduce((a,v)=>a+(v.cost||0),0);
+}
+
+/* ============================ 買い物リスト ============================ */
+/* 「1/2本」を 1 と "/2本" に割ってしまわないよう、分数を先に試す */
+function parseQty(q){
+  const m=/^(\d+\/\d+|\d+(?:\.\d+)?)\s*(.*)$/.exec(q||"");
+  if(!m) return null;
+  let num;
+  if(m[1].includes("/")){ const [a,b]=m[1].split("/").map(Number); num=a/b; }
+  else num=parseFloat(m[1]);
+  return {num, unit:(m[2]||"").trim()};
+}
+/* 個数でしか買えないものは、切り上げて買う分量にする */
+const COUNT_UNITS = new Set(["個","本","枚","尾","丁","玉","株","束","パック","袋","缶","切れ","片","かけ","膳分","腹"]);
+function fmtQty(n, unit){
+  if(COUNT_UNITS.has(unit)) n=Math.ceil(n-1e-9);
+  if(Math.abs(n-Math.round(n))<1e-9) return Math.round(n)+unit;
+  const fr=[[0.5,"1/2"],[1/3,"1/3"],[2/3,"2/3"],[0.25,"1/4"],[0.75,"3/4"]];
+  const w=Math.floor(n), f=n-w;
+  for(const [v,s] of fr) if(Math.abs(f-v)<0.02) return (w? w+"と" : "")+s+unit;
+  return (Math.round(n*10)/10)+unit;
+}
+function shoppingData(){
+  const w=curWeek(); if(!w) return {groups:[], skipped:[]};
+  const bag={};
+  const push=(entry)=>{
+    const i=entry.lastIndexOf(" ");
+    const name = i<0? entry : entry.slice(0,i);
+    const qty  = i<0? ""    : entry.slice(i+1);
+    if(!bag[name]) bag[name]={nums:{}, words:[]};
+    const p=parseQty(qty);
+    if(p) bag[name].nums[p.unit]=(bag[name].nums[p.unit]||0)+p.num;
+    else if(qty && !bag[name].words.includes(qty)) bag[name].words.push(qty);
+  };
+  Object.values(w.slots).forEach(v=>{
+    if(v.mode!=="cook") return;
+    const r=findMain(v.recipe); if(r) r.ing.forEach(push);
+    if(v.side){ const s=findSide(v.side); if(s) s.ing.forEach(push); }
+  });
+
+  const skipped=[];
+  const rows=[];
+  for(const [name,info] of Object.entries(bag)){
+    const owned = ownedAny(name);
+    const parts=[];
+    for(const [unit,num] of Object.entries(info.nums)) parts.push(fmtQty(num,unit));
+    info.words.forEach(x=>parts.push(x));
+    const qty=parts.join("・");
+    if(owned){ skipped.push(name); continue; }
+    rows.push({name, qty});
+  }
+  const groups=AISLE.map(([g])=>({g, items:[]}));
+  const other=groups[groups.length-1];
+  rows.forEach(row=>{
+    if(row.name.endsWith("缶") || row.name.startsWith("冷凍")
+       || DRY.some(k=>row.name.includes(k))){ other.items.push(row); return; }
+    const hit=AISLE_KEYS.find(x=>row.name.includes(x.k));
+    (hit ? groups[hit.i] : other).items.push(row);
+  });
+  groups.forEach(g=>g.items.sort((a,b)=>a.name.localeCompare(b.name,"ja")));
+  return {groups:groups.filter(g=>g.items.length), skipped};
+}
+
+/* ============================ 献立を送る・受け取る ============================ */
+/* サーバーを持たないので、その週の献立をまるごとURLの後ろに載せて渡す。
+   料理は番号ではなく名前で持つ。あとからレシピを足したり並べ替えたりしても、
+   前に送ったリンクが壊れないようにするため。 */
+const SHARE_V = 1;
+const b64uEnc = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)))
+  .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64uDec = s => new TextDecoder().decode(
+  Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")), c=>c.charCodeAt(0)));
+
+const MODE_CODE = {cook:"c", frozen:"f", out:"o"};
+const CODE_MODE = {c:"cook", f:"frozen", o:"out"};
+
+function encodeWeek(){
+  const w=curWeek(); if(!w) return null;
+  const slots=[];
+  const usedCustom=[];
+  for(let d=0; d<7; d++){
+    ["昼","夜"].forEach((meal,mi)=>{
+      const v=w.slots[d+"-"+meal]; if(!v) return;
+      slots.push([d*2+mi, MODE_CODE[v.mode]||"c", v.recipe||"", v.side||"", v.cost||0, v.req?1:0]);
+      const c=(state.custom||[]).find(x=>x.n===v.recipe);
+      if(c && !usedCustom.some(x=>x.n===c.n)) usedCustom.push(c);
+    });
+  }
+  if(!slots.length) return null;
+  const payload={v:SHARE_V, w:weekKey(), b:state.budget, s:slots};
+  if(usedCustom.length) payload.c=usedCustom;
+  return b64uEnc(JSON.stringify(payload));
+}
+
+/* リンクの中身は外から来る文字列なので、長さも件数も型もここで縛る。
+   画面に出すときは別途 esc() を通すこと。 */
+const cut = (s,n)=>String(s==null?"":s).slice(0,n);
+
+function decodeWeek(code){
+  if(code.length>8000) throw new Error("長すぎます");
+  const p=JSON.parse(b64uDec(code));
+  if(!p || p.v!==SHARE_V || !Array.isArray(p.s)) throw new Error("形式が違います");
+  if(typeof p.w!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(p.w)) throw new Error("日付が読めません");
+  if(isNaN(new Date(p.w+"T00:00:00").getTime())) throw new Error("日付が読めません");
+  if(p.s.length>14) throw new Error("枠が多すぎます");
+
+  const slots={};
+  for(const row of p.s){
+    if(!Array.isArray(row)) continue;
+    const [id, mcode, main, side, cost, req] = row;
+    if(typeof id!=="number" || !isFinite(id)) continue;
+    const d=Math.floor(id/2), meal=(id%2===0)?"昼":"夜";
+    if(d<0 || d>6) continue;
+    const name=cut(main,60).trim();
+    if(!name) continue;
+    const slot={
+      mode: CODE_MODE[mcode] || "cook",
+      recipe: name,
+      side: cut(side,60).trim() || null,
+      cost: Math.max(0, Math.min(99999, Number(cost)||0))
+    };
+    if(req) slot.req=true;
+    slots[d+"-"+meal]=slot;
+  }
+  if(!Object.keys(slots).length) throw new Error("献立が入っていません");
+
+  const custom=(Array.isArray(p.c)?p.c:[]).slice(0,20).map(c=>{
+    if(!c || typeof c.n!=="string") return null;
+    const n=cut(c.n,60).trim(); if(!n) return null;
+    return {
+      n, custom:true,
+      g: ["和","洋","中","韓","エス"].includes(c.g) ? c.g : "和",
+      p: cut(c.p,6) || "野菜",
+      t: Math.max(5, Math.min(600, Number(c.t)||30)),
+      c: Math.max(0, Math.min(99999, Number(c.c)||0)),
+      k: (Array.isArray(c.k)?c.k:["夜"]).filter(x=>x==="昼"||x==="夜").slice(0,2),
+      ing: (Array.isArray(c.ing)?c.ing:[]).slice(0,30).map(x=>cut(x,60)).filter(Boolean),
+      sea: []
+    };
+  }).filter(Boolean).filter(c=>c.k.length);
+
+  return {week:p.w, budget:Number(p.b)||0, slots, custom};
+}
+
+function shareURL(){
+  const code=encodeWeek(); if(!code) return null;
+  return location.origin + location.pathname + "#p=" + code;
+}
+
+function shareText(){
+  const w=curWeek(); if(!w) return "";
+  const end=addDays(cursor,6);
+  const f=d=>`${d.getMonth()+1}/${d.getDate()}`;
+  const lines=[`【${f(cursor)}〜${f(end)}のごはん】`];
+  for(let d=0; d<7; d++){
+    const parts=[];
+    ["昼","夜"].forEach(meal=>{
+      const v=w.slots[d+"-"+meal]; if(!v) return;
+      let s=meal+" "+v.recipe;
+      if(v.side) s+=`（副菜：${v.side}）`;
+      parts.push(s);
+    });
+    if(parts.length) lines.push(DAYS[d]+" "+parts.join(" ／ "));
+  }
+  const total=totalCost();
+  lines.push("", `合計 ¥${total.toLocaleString()}（予算 ¥${(state.budget||0).toLocaleString()}）`);
+  return lines.join("\n");
+}
+
+async function copyOut(btn, text, label){
+  try{
+    await navigator.clipboard.writeText(text);
+    const t=btn.textContent; btn.textContent="コピーしました";
+    setTimeout(()=>btn.textContent=t, 1800);
+  }catch(e){
+    // 埋めこみ表示だとクリップボードが使えないことがあるので、選べる形で出す
+    const box=$("sharebody");
+    box.innerHTML=`<p class="hint">コピーできませんでした。ここから選んで手でコピーしてください。</p>`;
+    const el=document.createElement(label==="link"?"div":"textarea");
+    if(label==="link"){ el.className="linkbox"; el.textContent=text; }
+    else { el.className="textbox"; el.value=text; }
+    box.appendChild(el);
+    if(label!=="link"){ el.select(); }
+    else { const r=document.createRange(); r.selectNodeContents(el);
+      const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  }
+}
+
+let pendingPlan=null;
+
+function readIncoming(){
+  const m=/[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash||"");
+  if(!m) return;
+  history.replaceState(null,"",location.pathname+location.search);
+  $("acceptplan").hidden=false;
+  $("rejectplan").textContent="やめる";
+  let got;
+  try{ got=decodeWeek(m[1]); }
+  catch(e){
+    const b=$("banner"); b.hidden=false;
+    $("bannertext").innerHTML="届いたリンクを読めませんでした。送り直してもらってください。";
+    $("acceptplan").hidden=true; $("rejectplan").textContent="とじる";
+    return;
+  }
+  const existing = state.weeks[got.week];
+  if(!existing || !Object.keys(existing.slots||{}).length){
+    applyIncoming(got);
+    return;
+  }
+  pendingPlan=got;
+  const d=new Date(got.week+"T00:00:00");
+  const e=addDays(d,6);
+  $("bannertext").innerHTML =
+    `<b>${d.getMonth()+1}/${d.getDate()}〜${e.getMonth()+1}/${e.getDate()}の献立が届いています。</b>` +
+    ` 取り込むと、その週にいま入っている献立は置きかわります。`;
+  $("banner").hidden=false;
+}
+
+function applyIncoming(got){
+  (got.custom||[]).forEach(c=>{
+    if(c && c.n && !findMain(c.n)) state.custom.push(Object.assign({custom:true, sea:[]}, c));
+  });
+  state.weeks[got.week] = {slots:got.slots, checked:{}, from:"partner"};
+  cursor = mondayOf(new Date(got.week+"T00:00:00"));
+  save();
+  pendingPlan=null;
+  $("banner").hidden = false;
+  const d=new Date(got.week+"T00:00:00");
+  $("bannertext").innerHTML = `<b>パートナーから届いた献立を開きました。</b>` +
+    ` ${d.getMonth()+1}/${d.getDate()}の週です。買い物リストも下に出ています。`;
+  $("acceptplan").hidden=true;
+  $("rejectplan").textContent="とじる";
+  renderChips(); renderRequests(); render();
+}
+
+/* ============================ PDF 書き出し ============================ */
+/* 外部ライブラリは使えないので、リストをキャンバスに描いて
+   その画像を1ページずつPDFに入れる。日本語のフォント埋め込みが要らない。 */
+const PDF_FONT = '"Hiragino Maru Gothic ProN","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif';
+
+function layoutShoppingPages(groups){
+  const W=1240, PAD=70, PAGE_H=1825, RIGHT=W-PAD;
+  const INK="#2F2C2E", MUTED="#8A817C", LINE="#D8D0C7", GREEN="#5E8F4D";
+  const pages=[]; let ops=[], y=0;
+  const flush=()=>{ if(ops.length){ pages.push(ops); ops=[]; } y=PAD; };
+  flush();
+
+  const room=h=>{ if(y+h>PAGE_H-PAD){ flush(); return true; } return false; };
+  const text=(s,x,size,color,weight,align)=>ops.push({t:"text",s,x,y,size,color,
+    weight:weight||"400",align:align||"left"});
+
+  const end=addDays(cursor,6);
+  const f=d=>`${d.getMonth()+1}月${d.getDate()}日`;
+  const count=groups.reduce((a,g)=>a+g.items.length,0);
+
+  text("買い物リスト",PAD,54,INK,"700"); y+=34;
+  text("ふたりごはん",PAD,26,GREEN,"700"); y+=40;
+  text(`${f(cursor)} 〜 ${f(end)}　全 ${count} 品`,PAD,28,MUTED); y+=26;
+  ops.push({t:"rule",y,color:INK,w:2.5}); y+=44;
+
+  groups.forEach(g=>{
+    let first=true;
+    const heading=()=>{
+      text(g.g+(first?"":"（つづき）"),PAD,32,GREEN,"700"); first=false;
+      y+=14; ops.push({t:"rule",y,color:LINE,w:1.5}); y+=42;
+    };
+    room(140); heading();
+    g.items.forEach(it=>{
+      if(room(56)) heading();
+      ops.push({t:"box",x:PAD,y:y-27,size:30});
+      text(it.name,PAD+50,32,INK);
+      text(it.qty,RIGHT,30,MUTED,"400","right");
+      y+=54;
+    });
+    y+=26;
+  });
+
+  // 献立のおさらい（お店で迷ったとき用）
+  const w=curWeek();
+  if(w){
+    room(200);
+    y+=10; ops.push({t:"rule",y,color:LINE,w:1.5}); y+=44;
+    text("今週の献立",PAD,32,GREEN,"700"); y+=48;
+    for(let d=0;d<7;d++){
+      ["昼","夜"].forEach(m=>{
+        const v=w.slots[d+"-"+m]; if(!v) return;
+        room(48);
+        text(DAYS[d]+"　"+m,PAD,28,MUTED);
+        text(v.recipe+(v.side?"／"+v.side:""),PAD+130,28,INK);
+        y+=44;
+      });
+    }
+  }
+  room(90); y+=20;
+  text("調味料は入っていません。切れそうなものは足してください。",PAD,24,MUTED);
+  flush();
+  return {pages:pages.filter(p=>p.length), W, PAGE_H};
+}
+
+function pageHeight(ops, PAD, MAX){
+  let m=0;
+  ops.forEach(o=>{ m=Math.max(m, o.t==="box" ? o.y+o.size : o.y); });
+  return Math.min(MAX, Math.round(m+PAD));
+}
+
+function paintPage(ops, W, H){
+  const cv=document.createElement("canvas");
+  cv.width=W; cv.height=H;
+  const c=cv.getContext("2d");
+  c.fillStyle="#FFFFFF"; c.fillRect(0,0,W,H);
+  ops.forEach(o=>{
+    if(o.t==="rule"){
+      c.strokeStyle=o.color; c.lineWidth=o.w;
+      c.beginPath(); c.moveTo(70,o.y); c.lineTo(W-70,o.y); c.stroke();
+    } else if(o.t==="box"){
+      c.strokeStyle="#B9AFA5"; c.lineWidth=2.5;
+      const r=6,x=o.x,yy=o.y,s=o.size;
+      c.beginPath();
+      c.moveTo(x+r,yy); c.arcTo(x+s,yy,x+s,yy+s,r); c.arcTo(x+s,yy+s,x,yy+s,r);
+      c.arcTo(x,yy+s,x,yy,r); c.arcTo(x,yy,x+s,yy,r); c.closePath(); c.stroke();
+    } else {
+      c.fillStyle=o.color; c.textAlign=o.align; c.textBaseline="alphabetic";
+      c.font=`${o.weight} ${o.size}px ${PDF_FONT}`;
+      c.fillText(o.s,o.x,o.y);
+    }
+  });
+  return cv;
+}
+
+function bytesFromDataURL(u){
+  const bin=atob(u.split(",")[1]);
+  const a=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i);
+  return a;
+}
+
+function buildPDF(imgs){
+  const enc=s=>{ const a=new Uint8Array(s.length);
+    for(let i=0;i<s.length;i++) a[i]=s.charCodeAt(i)&0xff; return a; };
+  const chunks=[]; let len=0;
+  const put=x=>{ const b=(typeof x==="string")?enc(x):x; chunks.push(b); len+=b.length; };
+  const off={}, n=imgs.length, total=2+n*3;
+
+  put("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  off[1]=len; put("1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n");
+  const kids=imgs.map((_,i)=>`${3+i*3} 0 R`).join(" ");
+  off[2]=len; put(`2 0 obj\n<</Type/Pages/Kids[${kids}]/Count ${n}>>\nendobj\n`);
+
+  imgs.forEach((p,i)=>{
+    const pg=3+i*3, ct=pg+1, im=pg+2;
+    const dw=523, dh=dw*p.h/p.w, ox=36, oy=842-36-dh;
+    off[pg]=len;
+    put(`${pg} 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]`+
+        `/Resources<</XObject<</Im0 ${im} 0 R>>>>/Contents ${ct} 0 R>>\nendobj\n`);
+    const cs=`q ${dw.toFixed(2)} 0 0 ${dh.toFixed(2)} ${ox} ${oy.toFixed(2)} cm /Im0 Do Q`;
+    off[ct]=len; put(`${ct} 0 obj\n<</Length ${cs.length}>>\nstream\n${cs}\nendstream\nendobj\n`);
+    off[im]=len;
+    put(`${im} 0 obj\n<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}`+
+        `/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.bytes.length}>>\nstream\n`);
+    put(p.bytes); put("\nendstream\nendobj\n");
+  });
+
+  const startx=len;
+  let x=`xref\n0 ${total+1}\n0000000000 65535 f \n`;
+  for(let i=1;i<=total;i++) x+=String(off[i]).padStart(10,"0")+" 00000 n \n";
+  x+=`trailer\n<</Size ${total+1}/Root 1 0 R>>\nstartxref\n${startx}\n%%EOF\n`;
+  put(x);
+
+  const out=new Uint8Array(len); let o=0;
+  chunks.forEach(c=>{ out.set(c,o); o+=c.length; });
+  return out;
+}
+
+function exportPDF(btn){
+  const {groups}=shoppingData();
+  if(!groups.length){ alert("買うものがありません。"); return; }
+  const {pages,W,PAGE_H}=layoutShoppingPages(groups);
+  const imgs=pages.map(ops=>{
+    const h=pageHeight(ops,70,PAGE_H);
+    const cv=paintPage(ops,W,h);
+    return {bytes:bytesFromDataURL(cv.toDataURL("image/jpeg",0.92)), w:W, h};
+  });
+  const bytes=buildPDF(imgs);
+  const blob=new Blob([bytes],{type:"application/pdf"});
+  const url=URL.createObjectURL(blob);
+  const f=d=>`${d.getMonth()+1}${String(d.getDate()).padStart(2,"0")}`;
+  const name=`買い物リスト_${f(cursor)}-${f(addDays(cursor,6))}.pdf`;
+  const a=document.createElement("a");
+  a.href=url; a.download=name; a.style.display="none";
+  document.body.appendChild(a); a.click(); a.remove();
+
+  // 埋めこみ表示だと自動ダウンロードが止められることがあるので、手で開けるリンクも出す
+  if(btn){
+    const old=btn.parentNode.querySelector(".pdflink");
+    if(old) old.remove();
+    const link=document.createElement("a");
+    link.className="mini pdflink"; link.href=url; link.download=name; link.target="_blank";
+    link.rel="noopener"; link.textContent="ダウンロードされない場合はこちら";
+    link.style.textDecoration="none";
+    btn.parentNode.insertBefore(link, btn.nextSibling);
+  }
+  setTimeout(()=>URL.revokeObjectURL(url),120000);
+}
+
+/* ============================ 描画 ============================ */
+const $=id=>document.getElementById(id);
+/* 献立はリンク経由でも入ってくる。画面に出す前に必ずここを通す。 */
+const ESCMAP={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>ESCMAP[c]);
+
+function renderChips(){
+  const box=$("chips"); box.innerHTML="";
+  const all=[...new Set([...QUICK, ...state.have, ...state.want])];
+  all.forEach(name=>{
+    const s = state.want.includes(name)?2 : state.have.includes(name)?1 : 0;
+    const b=document.createElement("button");
+    b.className="chip"; b.dataset.s=s; b.textContent=name;
+    b.setAttribute("aria-label", name + (s===2?"（早く使いたい）":s===1?"（ある）":"（なし）"));
+    b.onclick=()=>{
+      state.have=state.have.filter(x=>x!==name);
+      state.want=state.want.filter(x=>x!==name);
+      if(s===0) state.have.push(name);
+      else if(s===1) state.want.push(name);
+      save(); renderChips();
+    };
+    box.appendChild(b);
+  });
+  const ng=$("ngchips"); ng.innerHTML="";
+  if(!state.ng.length){
+    const em=document.createElement("span"); em.className="hint"; em.style.margin="0";
+    em.textContent="いまのところ、なし。"; ng.appendChild(em);
+  }
+  state.ng.forEach(name=>{
+    const b=document.createElement("button");
+    b.className="chip ngc"; b.textContent=name+" ×";
+    b.setAttribute("aria-label", name+" を苦手リストから外す");
+    b.onclick=()=>{ state.ng=state.ng.filter(x=>x!==name); save(); renderChips(); };
+    ng.appendChild(b);
+  });
+}
+
+function renderRequests(){
+  const dl=$("recipelist");
+  dl.innerHTML="";
+  allMain().forEach(r=>{ const o=document.createElement("option"); o.value=r.n; dl.appendChild(o); });
+
+  const box=$("reqchips"); box.innerHTML="";
+  if(!state.requests.length){
+    const em=document.createElement("span"); em.className="hint"; em.style.margin="0";
+    em.textContent="指定なし。おまかせで組みます。"; box.appendChild(em);
+  }
+  state.requests.forEach(name=>{
+    const known = !!findMain(name);
+    const b=document.createElement("button");
+    b.className="chip reqc"; b.textContent=name+" ×";
+    b.title = known? "はずす" : "このレシピは見つかりません。名前を確かめてください。";
+    if(!known){ b.style.opacity=".55"; b.textContent=name+"（未登録） ×"; }
+    b.setAttribute("aria-label", name+" をはずす");
+    b.onclick=()=>{ state.requests=state.requests.filter(x=>x!==name); save(); renderRequests(); };
+    box.appendChild(b);
+  });
+
+  const cc=$("customchips"); cc.innerHTML="";
+  state.custom.forEach(r=>{
+    const b=document.createElement("button");
+    b.className="chip cusc"; b.textContent=`${r.n}（${r.t}分・¥${r.c}） ×`;
+    b.setAttribute("aria-label", r.n+" の登録を消す");
+    b.onclick=()=>{
+      if(!confirm(`「${r.n}」の登録を消しますか？`)) return;
+      state.custom=state.custom.filter(x=>x.n!==r.n);
+      state.requests=state.requests.filter(x=>x!==r.n);
+      save(); renderRequests();
+    };
+    cc.appendChild(b);
+  });
+}
+
+const MODES=[["none","―"],["cook","自炊"],["frozen","冷凍"],["out","外食"]];
+function renderRhythm(){
+  const box=$("rhythm"); box.innerHTML="";
+  const head=document.createElement("div");
+  head.className="rrow";
+  head.innerHTML=`<div></div><div class="slotlab">ひる</div><div class="slotlab">よる</div>`;
+  box.appendChild(head);
+  DAYS.forEach((d,i)=>{
+    const row=document.createElement("div");
+    row.className="rrow"+(i===5?" sat":i===6?" sun":"");
+    const dw=document.createElement("div"); dw.className="dw"; dw.textContent=d;
+    row.appendChild(dw);
+    [0,1].forEach(mi=>{
+      const seg=document.createElement("div"); seg.className="seg";
+      seg.setAttribute("role","group");
+      seg.setAttribute("aria-label", d+"曜"+(mi?"の夜":"の昼"));
+      MODES.forEach(([m,lab])=>{
+        const b=document.createElement("button");
+        b.type="button"; b.dataset.m=m; b.textContent=lab;
+        b.setAttribute("aria-pressed", String(state.schedule[i][mi]===m));
+        b.onclick=()=>{ state.schedule[i][mi]=m; save(); renderRhythm(); };
+        seg.appendChild(b);
+      });
+      row.appendChild(seg);
+    });
+    box.appendChild(row);
+  });
+}
+
+function renderHeader(){
+  const end=addDays(cursor,6);
+  const f=d=>`${d.getMonth()+1}/${d.getDate()}`;
+  const thisMon = ymd(mondayOf(new Date()))===weekKey();
+  $("range").textContent = `${f(cursor)} – ${f(end)}${thisMon?" 今週":""}`;
+}
+
+function renderWeek(){
+  const wrap=$("weekwrap");
+  const w=curWeek();
+  if(!w){
+    wrap.innerHTML=`<div class="card empty-state">
+      <span class="ic">${ICONS.cook}</span><br>
+      冷蔵庫にあるものと予算を決めたら、<br>「こんだてをつくる」を押してください。</div>`;
+    $("gonote").textContent="";
+    return;
+  }
+  const grid=document.createElement("div"); grid.className="week";
+  for(let d=0; d<7; d++){
+    const date=addDays(cursor,d);
+    const ids=["昼","夜"].map(m=>d+"-"+m).filter(id=>w.slots[id]);
+    const modes=[...new Set(ids.map(id=>w.slots[id].mode))];
+    const dayCost=ids.reduce((a,id)=>a+(w.slots[id].cost||0),0);
+    const card=document.createElement("div");
+    card.className="day anim"; card.style.animationDelay=(d*45)+"ms";
+    card.dataset.wk=String(date.getDay());
+    card.dataset.mode = modes.length===1? modes[0] : "cook";
+
+    let html=`<div class="dhead">
+      <div class="dbadge">${DAYS[d]}</div>
+      <div><div class="dt">${date.getMonth()+1}/${date.getDate()}</div></div>
+      <div class="dsum">${ids.length?("¥"+dayCost.toLocaleString()):""}</div>
+    </div>`;
+
+    if(!ids.length){
+      html+=`<div class="slot empty">この日は献立なし（リズムで設定できます）</div>`;
+    }
+    ids.forEach(id=>{
+      const v=w.slots[id];
+      const meal=id.split("-")[1];
+      const icon = v.mode==="cook"?ICONS.bowl : v.mode==="frozen"?ICONS.snow : ICONS.noren;
+      const label= v.mode==="cook"?"つくる" : v.mode==="frozen"?"冷凍食品" : "外食";
+      html+=`<div class="slot">
+        <div class="stag"><i class="dotk" style="background:var(--${
+          v.mode==="cook"?"matcha":v.mode==="frozen"?"kori":"anzu"});margin:0"></i>${
+          meal==="昼"?"ひるごはん":"よるごはん"} ・ ${label}</div>
+        <div class="dish">
+          <span class="ic" style="color:var(--${v.mode==="cook"?"matcha":v.mode==="frozen"?"kori":"anzu"})">${icon}</span>
+          <div style="min-width:0;flex:1">
+            <h3>${esc(v.recipe)}${v.req?`<span class="reqmark">リクエスト</span>`:""}</h3>`;
+      if(v.mode==="cook"){
+        const r=findMain(v.recipe);
+        const s=v.side? findSide(v.side) : null;
+        const hit = r ? r.ing.filter(g=>ownedAny(ingName(g))) : [];
+        html+=`<div class="meta">
+            <span><span class="ic">${ICONS.clock}</span>${r?r.t:"-"}分</span>
+            <span><span class="ic">${ICONS.coin}</span>¥${(v.cost||0).toLocaleString()}</span>
+            <span>${esc(r?r.g:"")}</span>
+          </div>
+          <p class="ingline">${r? r.ing.map(g=>{
+            const nm=esc(ingName(g));
+            return hit.includes(g)? `<span class="mark">${nm}</span>` : nm;
+          }).join("・") : ""}</p>`;
+        if(s) html+=`<p class="sideline"><b>副菜</b><span>${esc(s.n)}（${s.t}分・¥${s.c}）</span></p>`;
+        else if(v.side) html+=`<p class="sideline"><b>副菜</b><span>${esc(v.side)}</span></p>`;
+      } else if(v.mode==="frozen"){
+        html+=`<div class="meta"><span><span class="ic">${ICONS.coin}</span>¥${(v.cost||0).toLocaleString()}</span><span>買い物リストには入りません</span></div>`;
+      } else {
+        html+=`<div class="meta"><span><span class="ic">${ICONS.coin}</span>¥${(v.cost||0).toLocaleString()} めやす</span></div>
+          <p class="ingline">お店はふたりで決めてください。</p>`;
+      }
+      if(v.mode!=="out"){
+        html+=`<div class="acts">
+            <button class="act" data-act="re" data-id="${id}"><span class="ic">${ICONS.shuf}</span>変える</button>
+            <button class="act" data-act="pin" data-id="${id}" aria-pressed="${!!v.pinned}"><span class="ic">${ICONS.pin}</span>${v.pinned?"きめた":"きめる"}</button>
+            ${v.mode==="cook"?`<button class="act fav" data-act="fav" data-id="${id}" aria-pressed="${state.favs.includes(v.recipe)}" aria-label="お気に入り"><span class="ic">${ICONS.heart}</span></button>`:""}
+          </div>`;
+      }
+      html+=`</div></div></div>`;
+    });
+    card.innerHTML=html;
+    grid.appendChild(card);
+  }
+  wrap.innerHTML=""; wrap.appendChild(grid);
+
+  grid.querySelectorAll(".act").forEach(b=>{
+    b.onclick=()=>{
+      const id=b.dataset.id, w2=curWeek();
+      if(b.dataset.act==="re") rerollSlot(id);
+      else if(b.dataset.act==="pin"){ w2.slots[id].pinned=!w2.slots[id].pinned; save(); render(); }
+      else { const nm=w2.slots[id].recipe;
+        state.favs = state.favs.includes(nm)? state.favs.filter(x=>x!==nm) : state.favs.concat(nm);
+        save(); render(); }
+    };
+  });
+  const cook=Object.values(w.slots).filter(v=>v.mode==="cook").length;
+  $("gonote").textContent = `自炊 ${cook}回 ・ 合計 ¥${totalCost().toLocaleString()}`
+    + (w.from ? "（パートナーから届いた献立）" : "");
+}
+
+function renderSummary(){
+  const wrap=$("sumwrap");
+  const w=curWeek();
+  if(!w){ wrap.innerHTML=""; return; }
+  const total=totalCost(), budget=state.budget||0;
+  const pct = budget>0 ? Math.min(100, Math.round(total/budget*100)) : 0;
+  const over = total>budget;
+  const diff = Math.abs(budget-total);
+
+  const byMode={cook:0,frozen:0,out:0};
+  Object.values(w.slots).forEach(v=>byMode[v.mode]=(byMode[v.mode]||0)+(v.cost||0));
+
+  const {groups, skipped}=shoppingData();
+  const wrapEl=document.createElement("div"); wrapEl.className="sum";
+
+  const b=document.createElement("section"); b.className="card pad";
+  b.innerHTML=`
+    <div class="ph"><span class="ic" style="color:var(--anzu)">${ICONS.purse}</span><h2>今週のお金</h2></div>
+    <div class="bl"><span class="bignum" style="color:${over?"var(--over)":"var(--ink)"}">¥${total.toLocaleString()}</span>
+      <span class="of">／ 予算 ¥${budget.toLocaleString()}</span></div>
+    <div class="gauge ${over?"over":""}"><i style="width:${pct}%"></i></div>
+    <div class="verdict ${over?"over":"ok"}">${over? `¥${diff.toLocaleString()} オーバー。高い日を「変える」で入れかえてみて。`
+      : `¥${diff.toLocaleString()} 余裕あり。デザートいけます。`}</div>
+    <div class="brk">
+      <div class="brkrow"><span class="ic" style="color:var(--matcha)">${ICONS.bowl}</span>自炊の食材費<span class="bn">¥${(byMode.cook||0).toLocaleString()}</span></div>
+      <div class="brkrow"><span class="ic" style="color:var(--kori)">${ICONS.snow}</span>冷凍食品<span class="bn">¥${(byMode.frozen||0).toLocaleString()}</span></div>
+      <div class="brkrow"><span class="ic" style="color:var(--anzu)">${ICONS.noren}</span>外食<span class="bn">¥${(byMode.out||0).toLocaleString()}</span></div>
+    </div>`;
+
+  const r=document.createElement("div");
+  const rc=document.createElement("section"); rc.className="receipt";
+  let inner=`<div class="ph"><span class="ic" style="color:var(--matcha)">${ICONS.basket}</span>
+    <h2>買い物リスト</h2><span class="sub">${groups.reduce((a,g)=>a+g.items.length,0)}品</span></div>`;
+  if(!groups.length){
+    inner+=`<p class="hint" style="margin:0">買うものはありません。冷蔵庫だけで一週間いけます。</p>`;
+  }else{
+    inner+=`<div class="shoplist">`;
+    groups.forEach(g=>{
+      inner+=`<div class="sgroup"><h4>${esc(g.g)}</h4>`;
+      g.items.forEach(it=>{
+        const ck = !!(w.checked||{})[it.name];
+        inner+=`<label class="sitem"><input type="checkbox" data-nm="${esc(it.name)}" ${ck?"checked":""}>
+          <span class="nm">${esc(it.name)}</span><span class="qt">${esc(it.qty)}</span></label>`;
+      });
+      inner+=`</div>`;
+    });
+    inner+=`</div>`;
+  }
+  if(skipped.length) inner+=`<p class="have-note"><b>冷蔵庫にあるので買わない：</b>${skipped.map(esc).join("、")}</p>`;
+  inner+=`<p class="have-note" style="border-top:0;padding-top:0">調味料（醤油・みりん・油など）は入っていません。切れそうなものは足してください。</p>
+    <div class="rtools">
+      <button class="mini" id="pdfb" style="border-color:var(--matcha);color:var(--matcha);font-weight:700">
+        <span class="ic" style="vertical-align:-.15em">${ICONS.pdf}</span> PDFで保存</button>
+      <button class="mini" id="copy">リストをコピー</button>
+      <button class="mini" id="uncheck">チェックを全部外す</button>
+      <button class="mini" id="printb">印刷する</button>
+    </div>`;
+  rc.innerHTML=inner;
+  r.appendChild(rc);
+
+  wrapEl.appendChild(b); wrapEl.appendChild(r);
+  wrap.innerHTML=""; wrap.appendChild(wrapEl);
+
+  wrap.querySelectorAll(".sitem input").forEach(cb=>{
+    cb.onchange=()=>{ const w2=curWeek(); w2.checked=w2.checked||{};
+      w2.checked[cb.dataset.nm]=cb.checked; save(); };
+  });
+  const cp=$("copy");
+  if(cp) cp.onclick=async ()=>{
+    const txt = groups.map(g=>`【${g.g}】\n`+g.items.map(i=>`・${i.name} ${i.qty}`).join("\n")).join("\n\n");
+    try{ await navigator.clipboard.writeText(txt); cp.textContent="コピーしました"; setTimeout(()=>cp.textContent="リストをコピー",1600); }
+    catch(e){
+      let ta=document.getElementById("copybox");
+      if(!ta){ ta=document.createElement("textarea"); ta.id="copybox"; cp.parentNode.after(ta); }
+      ta.value=txt; ta.select(); cp.textContent="ここから選んでコピー";
+    }
+  };
+  const uc=$("uncheck");
+  if(uc) uc.onclick=()=>{ const w2=curWeek(); w2.checked={}; save(); render(); };
+  const pb=$("printb");
+  if(pb) pb.onclick=()=>window.print();
+  const pdfb=$("pdfb");
+  if(pdfb) pdfb.onclick=()=>exportPDF(pdfb);
+}
+
+/* 冷凍・外食のめやすを変えたら、組みなおさずに金額だけ追随させる。
+   ただし届いた週は送り主の金額のままにしておく（相手と数字がずれないように） */
+function syncFixedCosts(){
+  const w=curWeek(); if(!w || w.from) return;
+  Object.values(w.slots).forEach(v=>{
+    if(v.mode==="frozen") v.cost=state.frozenCost;
+    if(v.mode==="out"){ v.cost=state.outCost; v.recipe=OUT_LABEL; }
+  });
+}
+function render(){
+  syncFixedCosts(); renderHeader(); renderWeek(); renderSummary();
+  const has = !!curWeek() && Object.keys(curWeek().slots||{}).length>0;
+  $("sharebtn").disabled = !has;
+  if(!has){ $("sharepanel").hidden = true; }
+}
+
+/* ============================ イベント ============================ */
+$("budget").value = state.budget;
+$("frozencost").value = state.frozenCost;
+$("outcost").value = state.outCost;
+$("budget").oninput = e=>{ state.budget=+e.target.value||0; save(); renderSummary(); };
+$("frozencost").oninput = e=>{ state.frozenCost=+e.target.value||0; save(); render(); };
+$("outcost").oninput = e=>{ state.outCost=+e.target.value||0; save(); render(); };
+
+const addFood=()=>{
+  const v=$("addfood").value.trim(); if(!v) return;
+  if(!state.have.includes(v)&&!state.want.includes(v)) state.have.push(v);
+  $("addfood").value=""; save(); renderChips();
+};
+$("addbtn").onclick=addFood;
+$("addfood").onkeydown=e=>{ if(e.key==="Enter") addFood(); };
+const addNg=()=>{
+  const v=$("addng").value.trim(); if(!v) return;
+  if(!state.ng.includes(v)) state.ng.push(v);
+  $("addng").value=""; save(); renderChips();
+};
+$("addngbtn").onclick=addNg;
+$("addng").onkeydown=e=>{ if(e.key==="Enter") addNg(); };
+
+const addReq=()=>{
+  const v=$("addreq").value.trim(); if(!v) return;
+  if(!findMain(v)){
+    const hit=allMain().find(r=>r.n.includes(v));
+    if(!hit){ alert(`「${v}」は見つかりませんでした。\n下の「じぶんのレシピを登録する」から追加できます。`); return; }
+    if(!state.requests.includes(hit.n)) state.requests.push(hit.n);
+  } else if(!state.requests.includes(v)) state.requests.push(v);
+  $("addreq").value=""; save(); renderRequests();
+};
+$("addreqbtn").onclick=addReq;
+$("addreq").onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); addReq(); } };
+
+$("c-save").onclick=()=>{
+  const n=$("c-n").value.trim();
+  if(!n){ $("c-n").focus(); alert("料理名を入れてください。"); return; }
+  if(findMain(n)){ alert(`「${n}」はもうあります。別の名前にしてください。`); return; }
+  const ing=$("c-i").value.split(/[,、]/).map(s=>s.trim()).filter(Boolean);
+  if(!ing.length){ $("c-i").focus(); alert("材料を1つ以上入れてください。買い物リストに必要です。"); return; }
+  state.custom.push({
+    n, g:$("c-g").value, p:$("c-p").value,
+    t:Math.max(5,+$("c-t").value||30), c:Math.max(0,+$("c-c").value||0),
+    k:$("c-k").value.split(","), ing, sea:[], custom:true
+  });
+  if(!state.requests.includes(n)) state.requests.push(n);
+  ["c-n","c-i"].forEach(id=>$(id).value="");
+  save(); renderRequests();
+};
+
+$("gen").onclick=()=>{ buildPlan(true); render();
+  document.getElementById("weekwrap").scrollIntoView({behavior:"smooth",block:"start"}); };
+$("prevw").onclick=()=>{ cursor=addDays(cursor,-7); render(); };
+$("nextw").onclick=()=>{ cursor=addDays(cursor,7); render(); };
+$("thisw").onclick=()=>{ cursor=mondayOf(new Date()); render(); };
+
+$("sharebtn").onclick=()=>{
+  const p=$("sharepanel");
+  p.hidden=!p.hidden;
+  $("sharebody").innerHTML="";
+  if(!p.hidden){
+    /* リンクは「いま開いているこのページのURL」に献立をくっつけたもの。
+       相手が開けない場所から送っても意味がないので、そのときは止める。 */
+    let warn="";
+    if(location.protocol==="file:"){
+      warn=`いまはパソコンの中のファイルを直接開いています。リンクを送っても相手の端末では開けません。`;
+    } else if(/(^|\.)claude\.ai$/.test(location.hostname)){
+      warn=`これはあなたのアカウントに紐づいた Claude 上の版なので、リンクを送っても相手は開けません。`;
+    }
+    if(warn){
+      $("sharebody").innerHTML=`<p class="hint">${warn}
+        ウェブに置いた版（GitHub Pages など）から送るか、「文章をコピー」を使ってください。</p>`;
+      $("copylink").disabled=true;
+    } else {
+      $("copylink").disabled=false;
+    }
+    p.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+};
+$("closeshare").onclick=()=>{ $("sharepanel").hidden=true; };
+$("copylink").onclick=()=>{
+  const u=shareURL();
+  if(!u){ alert("先に献立をつくってください。"); return; }
+  copyOut($("copylink"), u, "link");
+};
+$("copytext").onclick=()=>copyOut($("copytext"), shareText(), "text");
+$("acceptplan").onclick=()=>{ if(pendingPlan) applyIncoming(pendingPlan); };
+$("rejectplan").onclick=()=>{ pendingPlan=null; $("banner").hidden=true; };
+
+renderChips(); renderRequests(); renderRhythm(); render();
+readIncoming();
+/* 相手がすでにアプリを開いた状態でリンクを踏むと、URLの後ろが変わるだけで
+   ページは読み込み直されない。そのときも受け取れるようにする。 */
+window.addEventListener("hashchange", readIncoming);
+</script>
+</body>
+</html>
